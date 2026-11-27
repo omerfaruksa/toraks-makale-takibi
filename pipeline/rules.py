@@ -98,7 +98,7 @@ MULTI_TEXT = re.compile(
 SINGLE_TEXT = re.compile(r"tek merkezli|tek merkez|single[- ]cent|single institut|tek kurum", re.I)
 SCOPE_TR = {"tek_merkezli": "Tek merkezli", "cok_merkezli": "Çok merkezli"}
 
-NUM = re.compile(r"\d+(?:[.,]\d+)?")
+NUM = re.compile(r"(?:\d+(?:[.,]\d+)?|[.,]\d+)")
 # "%95 GA", "95% CI", "95 GA" gibi güven aralığı kalıpları kart şablonundan gelir.
 CI_MARK = re.compile(r"%?\s*95\s*%?\s*(?:GA|CI|Güven\s*aralığı|güven\s*aralığı)\b\.?", re.IGNORECASE)
 
@@ -203,10 +203,39 @@ def scope_of(card: dict) -> str:
     return ""
 
 
+def _canon(token: str) -> str:
+    """Sayıyı karşılaştırılabilir tek biçime çevirir: ondalık nokta, baştaki sıfır atılır."""
+    t = token.strip().replace(",", ".")
+    if t.startswith("."):
+        t = "0" + t
+    if "." in t:
+        whole, frac = t.split(".", 1)
+        return f"{whole.lstrip('0') or '0'}.{frac}"
+    return t.lstrip("0") or "0"
+
+
+def _number_forms(token: str) -> set[str]:
+    """Bir sayının kabul edilen yazımları: ham, kanonik ve binlik ayırıcısız."""
+    raw = token.replace(" ", "")
+    forms = {raw, _canon(raw)}
+    # "1,500" ve "1.500" binlik ayırıcıdır; kartta "1500" yazılmış olabilir.
+    if re.fullmatch(r"\d{1,3}(?:[.,]\d{3})+", raw):
+        forms.add(raw.replace(",", "").replace(".", ""))
+    return forms
+
+
 def numbers_missing(card: dict, abstract: str) -> list[str]:
-    """Karttaki sayılardan özette bulunmayanları döndürür (Türkçe ondalık dahil)."""
-    norm = (abstract or "").replace(",", ".").replace(" ", "")
-    words = " " + re.sub(r"[^a-z\-]+", " ", (abstract or "").lower()) + " "
+    """Karttaki sayılardan özette bulunmayanları döndürür (Türkçe ondalık dahil).
+
+    Özet bir sayı kümesine çevrilir ve karşılaştırma küme üzerinden yapılır.
+    Metinde arama yapılmaz: virgülü ondalık ayırıcıya çevirmek "cohort, 57 patients"
+    gibi ifadelerde 57'yi ondalık sanıp yanlış uyarı üretiyordu.
+    """
+    text = abstract or ""
+    present: set[str] = set()
+    for token in NUM.findall(text):
+        present |= _number_forms(token)
+    words = " " + re.sub(r"[^a-z]+", " ", text.lower()) + " "
     missing = []
     for field in ("sample", "comparison", "outcomes", "mainResult", "followUp", "dataPeriod"):
         value = str(card.get(field) or "")
@@ -217,20 +246,13 @@ def numbers_missing(card: dict, abstract: str) -> list[str]:
         for token in NUM.findall(value):
             if len(token.replace(".", "")) <= 1 and token not in "012345":
                 continue
-            variants = {token, token.replace(",", "."), token.replace(".", ",")}
-            # Türkçe yazım baştaki sıfırı ekler (".45" -> "0,45"); iki biçim de kabul edilir.
-            for v in list(variants):
-                if v.startswith("0."):
-                    variants.add(v[1:])
-                elif v.startswith("."):
-                    variants.add("0" + v)
-            # Alt dize değil, tam sayı eşleşmesi: özetteki "1500" kartta yazan "15" veya "50" için kanıt sayılmaz.
-            if not any(re.search(r"(?<![\d.])" + re.escape(v.replace(" ", "")) + r"(?!\d)", norm)
-                       for v in variants):
+            # Tam sayı eşleşmesi: özetteki "1500" kartta yazan "15" veya "50" için kanıt sayılmaz.
+            if not (_number_forms(token) & present):
                 word = NUM_WORDS.get(token.lstrip("0"))
                 if word:
                     # "fifty-three", "fifty three" ve "one hundred and five" biçimleri kabul.
-                    forms = {word, word.replace("-", " "), word.replace(" hundred ", " hundred and ")}
+                    base = word.replace("-", " ")
+                    forms = {word, base, base.replace(" hundred ", " hundred and ")}
                     if any(f" {form} " in words for form in forms):
                         continue
                 missing.append(f"{field}:{token}")

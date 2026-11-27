@@ -275,6 +275,30 @@ class TaxonomyCoverageTests(unittest.TestCase):
         self.assertTrue(tax["tags"])
 
 
+class NumberMatchTests(unittest.TestCase):
+    """Sayı karşılaştırması küme üzerinden yapılmalı; virgül ondalık sanılmamalı."""
+
+    def test_virgulden_sonra_gelen_sayi_bulunur(self):
+        card = {"sample": "Eşleştirilmiş kohortta 57 hasta yer aldı."}
+        abstract = "In the matched cohort, 57 patients with clinical N3 disease were included."
+        self.assertEqual(rules.numbers_missing(card, abstract), [])
+
+    def test_binlik_ayirici_eslesir(self):
+        card = {"sample": "Toplam 1500 hasta."}
+        abstract = "A total of 1,500 patients were included."
+        self.assertEqual(rules.numbers_missing(card, abstract), [])
+
+    def test_ondalik_virgul_ile_nokta_eslesir(self):
+        card = {"mainResult": "Oran %67,2 bulundu."}
+        abstract = "The rate was 67.2% in the matched cohort."
+        self.assertEqual(rules.numbers_missing(card, abstract), [])
+
+    def test_olmayan_sayi_yine_isaretlenir(self):
+        card = {"sample": "Toplam 57 hasta."}
+        abstract = "A total of 175 patients were included."
+        self.assertEqual(rules.numbers_missing(card, abstract), ["sample:57"])
+
+
 class EfetchChunkTests(unittest.TestCase):
     """Tek istekte yüzlerce PMID göndermek 414 veriyordu; efetch parçalamalı."""
 
