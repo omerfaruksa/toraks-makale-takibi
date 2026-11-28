@@ -5,12 +5,12 @@
  "windowEnd": "2026-11-28",
  "scanStart": "2026-11-27",
  "periodLabel": "21–28 Kasım 2026",
- "generatedAt": "2026-11-28T12:11:18+03:00",
+ "generatedAt": "2026-11-28T12:15:26+03:00",
  "stats": {
   "scanned": 711,
   "direct": 37,
   "indirect": 5,
-  "offTopic": 567,
+  "offTopic": 568,
   "trials": 1,
   "journalsScanned": 58,
   "journalsWithRecords": 30,
@@ -4043,43 +4043,6 @@
    "summary": "Streptokok farenjiti nedeniyle değerlendirilirken ilerleyici pitoz, diplopi, dizartri ve eforla artan yorgunluk bulguları olan 50 yaşındaki bir kadın sunulmuştur. Muayene bulguları ve buz testi sonrasında tablo jeneralize miyastenia gravis olarak sınıflandırılmıştır.",
    "designLabel": "Olgu sunumu",
    "authors": "Memari K, Yanover B, Rodriguez SA ve ark. (7 yazar)",
-   "turkey": false
-  },
-  {
-   "title": "Fatal occult diaphragmatic hernia in a small Indian civet (Viverricula indica taivana) presenting with rectal prolapse: A case report.",
-   "journal": "Veterinary research communications",
-   "date": "2026-11-27",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/43102710/",
-   "pmid": "43102710",
-   "interest": "dogrudan",
-   "interestLabel": "Doğrudan",
-   "pubType": "olgu",
-   "pubTypeLabel": "Olgu Sunumu / Küçük Seri",
-   "evidence": "olgu",
-   "areas": [
-    "diyafram",
-    "travma"
-   ],
-   "areaLabel": "Diyafram",
-   "areaLabels": [
-    "Diyafram",
-    "Toraks Travması"
-   ],
-   "tags": [
-    "Diyafram",
-    "Toraks Travması"
-   ],
-   "approaches": [],
-   "approachLabels": [],
-   "themes": [],
-   "themeLabels": [],
-   "video": false,
-   "accessStatus": "ozet",
-   "kind": "case",
-   "titleTr": "Rektal prolapsusla başvuran küçük bir Hint misk kedisinde (Viverricula indica taivana) ölümcül gizli diyafragma hernisi: Olgu sunumu",
-   "summary": "Rektal prolapsusu nedeniyle tedavi edilen yavru misk kedisinde, klinik düzelme izlenmesine karşın ölüm sonrası incelemede abdominal organların toraks boşluğuna herniasyonuna yol açan diyafragma defekti saptandı. Olgu, başlangıçta belirti vermeyen ve radyografide görülmeyen herninin ölümcül seyredebileceğini gösterdi.",
-   "designLabel": "Olgu sunumu",
-   "authors": "Chang AM, Low HJ, Chan WX ve ark. (6 yazar)",
    "turkey": false
   },
   {
@@ -11520,6 +11483,20 @@
    "pubTypeLabel": "Anlatımsal Derleme",
    "evidence": "derleme",
    "authors": "Liu S, He Y, Gu Z",
+   "turkey": false
+  },
+  {
+   "title": "Fatal occult diaphragmatic hernia in a small Indian civet (Viverricula indica taivana) presenting with rectal prolapse: A case report.",
+   "journal": "Veterinary research communications",
+   "date": "2026-11-27",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43102710/",
+   "pmid": "43102710",
+   "interest": "dogrudan",
+   "interestLabel": "Doğrudan",
+   "pubType": "olgu",
+   "pubTypeLabel": "Olgu Sunumu / Küçük Seri",
+   "evidence": "olgu",
+   "authors": "Chang AM, Low HJ, Chan WX ve ark. (6 yazar)",
    "turkey": false
   },
   {

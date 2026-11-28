@@ -320,3 +320,22 @@ class EfetchChunkTests(unittest.TestCase):
         self.assertEqual(calls, [200, 200, 50])
         self.assertEqual(len(list(root)), 450)
 
+
+
+class AnimalScopeTests(unittest.TestCase):
+    """Hayvan hastası olgular insan göğüs cerrahisi akışına girmemeli."""
+
+    def test_evcil_ve_egzotik_turler(self):
+        self.assertTrue(rules.is_animal_case("A case of diaphragmatic hernia in a cat"))
+        self.assertTrue(rules.is_animal_case(
+            "Rektal prolapsusla başvuran Hint misk kedisinde (Viverricula indica) gizli diyafragma hernisi"))
+        self.assertTrue(rules.is_animal_case("Pulmonary hydatid cyst in a sheep"))
+
+    def test_insan_hastaliklari_elenmez(self):
+        self.assertFalse(rules.is_animal_case("Bird fancier's lung in a 42-year-old man"))
+        self.assertFalse(rules.is_animal_case("Lung cancer resection in a 60-year-old woman"))
+
+    def test_veteriner_dergi(self):
+        self.assertTrue(rules.is_veterinary("Veterinary research communications"))
+        self.assertTrue(rules.is_veterinary("Journal of Zoo and Wildlife Medicine"))
+        self.assertFalse(rules.is_veterinary("Journal of Thoracic and Cardiovascular Surgery"))

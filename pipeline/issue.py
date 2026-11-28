@@ -77,6 +77,11 @@ def build_lists(records: list[dict], cls: dict, cards: dict, pmc: dict,
             continue
         interest = hit["interest"]
 
+        # Veteriner dergideki kayıtlar insan göğüs cerrahisi akışına girmez.
+        if interest in ("dogrudan", "video_olgu") and rules.is_veterinary(journals.name_of(rec)):
+            off_topic.append({**_title_item(rec), **taxonomy.compact(tax)})
+            continue
+
         if interest == "dogrudan":
             card_row = cards.get(pmid)
             if not card_row or not abstract:

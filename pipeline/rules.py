@@ -138,13 +138,27 @@ def iso_or_empty(value: str) -> str:
 
 
 # Olgu bildirimlerinde hayvan hastası insan göğüs cerrahisi akışına girmemeli.
+# Evcil türlerin yanı sıra egzotik ve çiftlik türleri de kapsanır. Kuş türleri
+# bilinçli olarak dışarıda: "bird fancier's lung" insan hastalığıdır.
 ANIMAL = re.compile(
-    r"\b(cat|dog|feline|canine|puppy|kitten|equine|horse|bovine|cattle|rabbit|ferret)\b",
+    r"\b(cat|dog|feline|canine|puppy|kitten|equine|horse|bovine|cattle|rabbit|ferret|"
+    r"macaque|monkey|chimpanzee|civet|viverricula|mink|badger|hamster|guinea pig|"
+    r"mouse|mice|rat|swine|porcine|piglet|sheep|goat|camel|llama|alpaca|deer|fox|"
+    r"reptile|tortoise|turtle|lizard|snake)\b",
     re.IGNORECASE)
+
+# Veteriner dergideki olgular tür adı geçmese de insan akışına girmez.
+VET_JOURNAL = re.compile(
+    r"(veterinar|veteriner|animal science|journal of zoo|zoo and wildlife|"
+    r"journal of wildlife|avian pathology|poultry science)", re.IGNORECASE)
 
 
 def is_animal_case(text: str) -> bool:
     return bool(ANIMAL.search(text or ""))
+
+
+def is_veterinary(journal: str) -> bool:
+    return bool(VET_JOURNAL.search(journal or ""))
 
 
 def is_thoracic(text: str) -> bool:
