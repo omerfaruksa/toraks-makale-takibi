@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-01",
+  "cadence": "daily",
+  "periodLabel": "24 Kasım – 1 Aralık 2026",
+  "direct": 97,
+  "indirect": 15,
+  "scanned": 1059,
+  "trials": 2
+ },
+ {
   "date": "2026-11-30",
   "cadence": "daily",
   "periodLabel": "23–30 Kasım 2026",
