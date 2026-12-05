@@ -41,11 +41,16 @@ def restore(state: dict | None) -> None:
             json.dumps(state[source], ensure_ascii=False), encoding="utf-8")
 
 
-def save(today: date, pubmed: dict, external: dict) -> None:
+def save(today: date, pubmed: dict, external: dict, *, omit_abstracts: bool = False) -> None:
     failures = [r for r in external.get("report", []) if r.get("error")]
     if failures:
         names = ", ".join(str(r.get("journal") or r.get("source")) for r in failures)
         raise RuntimeError(f"Kaynak taraması eksik; durum kaydedilmedi: {names}")
+    if omit_abstracts:
+        pubmed = {**pubmed, "records": [{k: v for k, v in row.items() if k != "abstract"}
+                                       for row in pubmed["records"]]}
+        external = {**external, "records": [{k: v for k, v in row.items() if k != "abstract"}
+                                           for row in external["records"]]}
     target = path()
     target.parent.mkdir(parents=True, exist_ok=True)
     tmp = target.with_suffix(".json.tmp")

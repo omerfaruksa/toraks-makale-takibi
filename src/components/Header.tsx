@@ -117,7 +117,7 @@ export default function Header({
                 <optgroup key={m.key} label={m.label}>
                   {m.items.map((i) => (
                     <option key={i.date} value={i.date}>
-                      {`${lastSeen && i.date > lastSeen ? '• ' : ''}${formatDate(i.date)} · ${i.direct + i.indirect}`}
+                      {`${lastSeen && i.date > lastSeen ? '• ' : ''}${formatDate(i.date)} · ${i.direct + i.indirect + (i.unclassified || 0)}`}
                     </option>
                   ))}
                 </optgroup>

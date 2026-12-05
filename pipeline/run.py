@@ -100,7 +100,7 @@ def main(argv=None) -> int:
         external = fetch.external(scan_start, end, keep_start=start, **scan_options)
         log(f"  {len(external['records'])} kayıt")
         if args.persistent_scan:
-            scan_state.save(issue_date, pubmed, external)
+            scan_state.save(issue_date, pubmed, external, omit_abstracts=args.raw)
 
     if "scan_trials" in stages:
         log("ClinicalTrials.gov")
