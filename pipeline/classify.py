@@ -31,8 +31,10 @@ def _payload(rec: dict) -> dict:
 MEMO = "cls_memo.json"
 
 
-def _triage(items: list[dict], out_name: str, model: str, label: str) -> dict[str, dict]:
-    rows = llm.run_worker_reliable("triage", items, out_name, model, label)
+def _triage(items: list[dict], out_name: str, model: str, label: str,
+            batch: int = 8) -> dict[str, dict]:
+    # Toplu triyaj: sistem istemi her kayıtta yeniden gönderilmez. batch=1 eski davranış.
+    rows = llm.run_worker_reliable("triage", items, out_name, model, label, batch=batch)
     # İşçi, aynı çıktı dosyasındaki önceki satırları da döndürür (yeniden başlatma
     # kolaylığı). Bu satırlar bugünün kayıt kümesinde bulunmayabilir; ikinci geçişte
     # sözlük araması KeyError veriyordu. Sonuçlar istenen kimliklerle sınırlanır.
@@ -66,11 +68,12 @@ def run(records: list[dict]) -> dict:
     if cached:
         print(f"  bellekten: {len(cached)}/{len(records)} kayıt")
 
-    first = _triage(todo, "classify_pass1.jsonl", MODEL_FAST, "birinci geçiş")
+    first = _triage(todo, "classify_pass1.jsonl", MODEL_FAST, "birinci geçiş", batch=8)
     print(f"  birinci geçiş: {len(first)}/{len(todo)}")
 
     second_items = _candidates([r for r in records if r["pmid"] in first], first, payloads)
-    second = _triage(second_items, "classify_pass2.jsonl", MODEL_DEEP, "ikinci geçiş")
+    # İkinci geçiş sınır kararları verdiği için daha küçük gruplarla sorulur.
+    second = _triage(second_items, "classify_pass2.jsonl", MODEL_DEEP, "ikinci geçiş", batch=4)
     print(f"  ikinci geçiş: {len(second)}/{len(second_items)}")
 
     final = dict(cached)

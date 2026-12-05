@@ -25,11 +25,12 @@ def node_binary() -> str:
 
 
 def run_worker(mode: str, items: list[dict], out_name: str, model: str,
-               conc: int | None = None) -> list[dict]:
+               conc: int | None = None, batch: int | None = None) -> list[dict]:
     """İşçiyi çalıştırır ve JSONL sonucunu döndürür.
 
     conc verilirse eşzamanlılık o çağrı için düşürülür; onarım geçişi tek
     istekle çalışıp sağlayıcının eşzamanlı istek sınırına takılmaz.
+    batch verilirse triyaj tek istekte o kadar kayıtla yapılır (1 = tek tek).
     """
     WORK.mkdir(parents=True, exist_ok=True)
     in_path = WORK / f"{mode}_input.json"
@@ -38,8 +39,11 @@ def run_worker(mode: str, items: list[dict], out_name: str, model: str,
     cmd = [node_binary(), str(WORKER), mode, str(in_path), str(out_path), model]
     print(f"  $ {' '.join(cmd[1:])}", flush=True)
     env = dict(os.environ)
+    env["WORK_DIR"] = str(WORK)
     if conc:
         env["CONC"] = str(conc)
+    if batch:
+        env["TRIAGE_BATCH"] = str(batch)
     proc = subprocess.run(cmd, cwd=str(PIPELINE.parent), env=env)
     if proc.returncode != 0:
         print(f"  uyarı: işçi {proc.returncode} koduyla döndü", file=sys.stderr)
@@ -52,14 +56,17 @@ def run_worker(mode: str, items: list[dict], out_name: str, model: str,
 
 
 def run_worker_reliable(mode: str, items: list[dict], out_name: str, model: str,
-                        label: str = "", attempts: int = 3) -> list[dict]:
+                        label: str = "", attempts: int = 3,
+                        batch: int | None = None) -> list[dict]:
     """İşçiyi çalıştırır; eksik kalan kayıtları tek istekli onarım geçişiyle toplar.
 
     Sağlayıcı eşzamanlı istek sınırına takıldığında kayıtlar sessizce
     düşüyordu (bir günlük koşuda 101 kayıt). Onarım geçişi eşzamanlılığı 1'e
     indirir, artan bekleme uygular ve kalan eksikleri açıkça bildirir.
+    Onarım her zaman tek kayıtla çalışır; toplu yanıtta eşleşmeyen kayıt
+    gruplama hatasıyla değil, tek tek yeniden sorularak kurtarılır.
     """
-    done = {r["id"]: r for r in run_worker(mode, items, out_name, model)
+    done = {r["id"]: r for r in run_worker(mode, items, out_name, model, batch=batch)
             if not r.get("error")}
     for attempt in range(1, attempts + 1):
         missing = [it for it in items if it["id"] not in done]
@@ -69,7 +76,7 @@ def run_worker_reliable(mode: str, items: list[dict], out_name: str, model: str,
               flush=True)
         time.sleep(4 * attempt)
         done.update({r["id"]: r for r in
-                     run_worker(mode, missing, out_name, model, conc=1)
+                     run_worker(mode, missing, out_name, model, conc=1, batch=1)
                      if not r.get("error")})
     missing = [it for it in items if it["id"] not in done]
     if missing:

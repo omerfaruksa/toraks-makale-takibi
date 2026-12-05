@@ -10,11 +10,15 @@
  *
  * Girdi: [{ id, ... }] dizisi. Çıktı: her satır { id, ...alanlar, error }.
  * Tamamlanmış kayıtlar atlanır; iş kesilirse aynı komut kaldığı yerden sürer.
+ *
+ * Ayarlar: CONC (eşzamanlı istek), TRIAGE_BATCH (tek istekte kayıt sayısı),
+ * TRIAGE_ABSTRACT_CHARS (triyajda özet sınırı), WORK_DIR (ölçüm dosyası klasörü).
  */
-import { readFile, writeFile } from 'node:fs/promises'
+import { appendFile, mkdir, readFile, writeFile } from 'node:fs/promises'
 
 // Sağlayıcı (OpenAI, Gemini veya OpenAI uyumlu sunucu) provider.mjs içinde seçilir.
 import { LlmClient, messageText, mapLimit } from './provider.mjs'
+import { chunk, collectBatch } from './batch.mjs'
 
 const [, , MODE, IN, OUT, MODEL_ARG] = process.argv
 if (!MODE || !IN || !OUT) {
@@ -24,6 +28,17 @@ if (!MODE || !IN || !OUT) {
 
 const CONC = Number(process.env.CONC || 4)
 const MODEL = MODEL_ARG || process.env.LLM_MODEL || (MODE === 'cards' ? 'gpt-6-sol' : 'gpt-6-luna')
+// Toplu triyaj: tek istekte kaç kayıt sınıflandırılır (1 = tek tek, eski davranış).
+const BATCH = Math.max(1, Number(process.env.TRIAGE_BATCH || 8))
+// Triyajda özete ayrılan üst sınır (varsayılan tam özet); kart aşaması 2.600 karakter kullanır.
+const TRIAGE_CHARS = Math.max(400, Number(process.env.TRIAGE_ABSTRACT_CHARS || 2400))
+const WORK_DIR = process.env.WORK_DIR || 'pipeline/.work'
+const USAGE = `${WORK_DIR}/usage.jsonl`
+await mkdir(WORK_DIR, { recursive: true }).catch(() => {})
+let usageCalls = 0
+let usageIn = 0
+let usageOut = 0
+
 let llm
 try {
   llm = new LlmClient({ timeoutMs: 240000, maxRetries: 6 })
@@ -111,18 +126,37 @@ const cardProps = {
 }
 const cardRequired = Object.keys(cardProps)
 
+const triageProps = {
+  interest: { type: 'string', enum: ['dogrudan', 'dolayli', 'konu_disi', 'video_olgu'] },
+  tags: { type: 'array', items: { type: 'string', enum: TAGS } },
+  design: { type: 'string', enum: ['rct', 'meta', 'cohort', 'casecontrol', 'caseseries', 'nonclinical', 'other'] },
+  cardiac: { type: 'boolean' },
+  one_liner: { type: 'string' },
+  why: { type: 'string' },
+}
+const triageRequired = Object.keys(triageProps)
+
 const schemas = {
   triage: {
     type: 'object',
+    properties: triageProps,
+    required: triageRequired,
+    additionalProperties: false,
+  },
+  triageBatch: {
+    type: 'object',
     properties: {
-      interest: { type: 'string', enum: ['dogrudan', 'dolayli', 'konu_disi', 'video_olgu'] },
-      tags: { type: 'array', items: { type: 'string', enum: TAGS } },
-      design: { type: 'string', enum: ['rct', 'meta', 'cohort', 'casecontrol', 'caseseries', 'nonclinical', 'other'] },
-      cardiac: { type: 'boolean' },
-      one_liner: { type: 'string' },
-      why: { type: 'string' },
+      results: {
+        type: 'array',
+        items: {
+          type: 'object',
+          properties: { id: { type: 'string' }, ...triageProps },
+          required: ['id', ...triageRequired],
+          additionalProperties: false,
+        },
+      },
     },
-    required: ['interest', 'tags', 'design', 'cardiac', 'one_liner', 'why'],
+    required: ['results'],
     additionalProperties: false,
   },
   card: { type: 'object', properties: cardProps, required: cardRequired, additionalProperties: false },
@@ -165,12 +199,41 @@ console.log(`${MODE}: toplam ${items.length}, tamam ${done.size}, bekleyen ${pen
 let fatal
 let doneCount = 0
 
+/** Sağlayıcı çağrısını ölçer: aşama, model, token ve süre usage.jsonl dosyasına yazılır. */
+async function chatLogged(stage, request, meta = {}) {
+  const started = Date.now()
+  const resp = await llm.chat(request)
+  const usage = resp?.usage || {}
+  const details = usage.prompt_tokens_details || {}
+  // Geçit, önbelleğe yazılan ve önbellekten okunan istem belirteçlerini ayrı bildiriyor;
+  // gerçek girdi bunların toplamı. Yalnız prompt_tokens okunursa girdi 3 gibi görünür.
+  const cachedRead = Number(details.cached_tokens ?? details.cache_read_input_tokens ?? 0)
+  const cacheWrite = Number(details.cache_creation_input_tokens ?? 0)
+  const input = Number(usage.prompt_tokens ?? usage.input_tokens ?? 0) + cachedRead + cacheWrite
+  const output = Number(usage.completion_tokens ?? usage.output_tokens ?? 0)
+  usageCalls += 1
+  usageIn += input
+  usageOut += output
+  const line = JSON.stringify({
+    at: new Date().toISOString(), stage, model: request.model, input, cached: cachedRead,
+    cacheWrite, output,
+    ms: Date.now() - started, batch: meta.batch || 1,
+  })
+  await appendFile(USAGE, `${line}\n`, 'utf8').catch(() => {})
+  return resp
+}
+
+/** Triyaj girdisi: özet kısaltılır, kart aşaması tam özeti görür. */
+function triagePayload(rec) {
+  return { ...rec.payload, ozet: String(rec.payload?.ozet || '').slice(0, TRIAGE_CHARS) }
+}
+
 async function triage(rec) {
-  const resp = await llm.chat({
+  const resp = await chatLogged('triage', {
     model: MODEL,
     messages: [
       { role: 'system', content: TRIAGE_SYSTEM },
-      { role: 'user', content: JSON.stringify(rec.payload) },
+      { role: 'user', content: JSON.stringify(triagePayload(rec)) },
     ],
     response_format: { type: 'json_schema', json_schema: { name: 'triage', strict: true, schema: schemas.triage } },
     max_completion_tokens: 900,
@@ -178,8 +241,36 @@ async function triage(rec) {
   return JSON.parse(messageText(resp))
 }
 
+/**
+ * Toplu triyaj: birden çok kayıt tek istekte değerlendirilir.
+ * Dönen kimlikler gruba bağlanır; eksik kalan kayıt tek tek yeniden sorulur.
+ */
+async function triageMany(batch) {
+  const resp = await chatLogged('triage', {
+    model: MODEL,
+    messages: [
+      {
+        role: 'system',
+        content: `${TRIAGE_SYSTEM}\n\nTOPLU GİRİŞ: Sana bir dizi kayıt veriliyor. Her kaydı kendi başlık ve özetiyle ayrı ayrı değerlendir; kayıtları birbirine karıştırma. Sonuçları "results" dizisinde, girdi sırasıyla ve her kaydın id değeriyle döndür.`,
+      },
+      { role: 'user', content: JSON.stringify(batch.map((rec) => ({ id: rec.id, ...triagePayload(rec) }))) },
+    ],
+    response_format: { type: 'json_schema', json_schema: { name: 'triageBatch', strict: true, schema: schemas.triageBatch } },
+    max_completion_tokens: Math.max(1200, 280 * batch.length),
+  }, { batch: batch.length })
+  const parsed = JSON.parse(messageText(resp)) || {}
+  const { rows, missing } = collectBatch(batch, parsed.results)
+  const repaired = []
+  for (const item of missing) {
+    try {
+      repaired.push({ id: item.id, ...(await triage(item)) })
+    } catch { /* onarım başarısız: kayıt eksik kalır, dıştaki onarım geçişi toplar */ }
+  }
+  return [...rows, ...repaired]
+}
+
 async function card(rec) {
-  const gen = await llm.chat({
+  const gen = await chatLogged('cards', {
     model: MODEL,
     messages: [
       { role: 'system', content: CARD_SYSTEM },
@@ -190,7 +281,7 @@ async function card(rec) {
     reasoning: { effort: 'medium' },
   })
   const draft = JSON.parse(messageText(gen))
-  const ver = await llm.chat({
+  const ver = await chatLogged('verify', {
     model: MODEL,
     messages: [
       { role: 'system', content: VERIFY_SYSTEM },
@@ -205,7 +296,7 @@ async function card(rec) {
 }
 
 async function trialTitle(rec) {
-  const resp = await llm.chat({
+  const resp = await chatLogged('trials', {
     model: MODEL,
     messages: [
       { role: 'system', content: TRIAL_SYSTEM },
@@ -219,7 +310,7 @@ async function trialTitle(rec) {
 }
 
 async function brief(rec) {
-  const resp = await llm.chat({
+  const resp = await chatLogged('briefs', {
     model: MODEL,
     messages: [
       { role: 'system', content: BRIEF_SYSTEM },
@@ -231,25 +322,51 @@ async function brief(rec) {
   return { brief: JSON.parse(messageText(resp)) }
 }
 
-const results = await mapLimit(pending, CONC, async (rec) => {
-  if (fatal) return { id: rec.id, error: 'skipped' }
-  try {
-    const out = MODE === 'cards' ? await card(rec)
-      : MODE === 'briefs' ? await brief(rec)
-        : MODE === 'trials' ? await trialTitle(rec)
-          : await triage(rec)
-    doneCount += 1
-    if (doneCount % 20 === 0) console.log(`  ${doneCount}/${pending.length}`)
-    return { id: rec.id, ...out, error: null }
-  } catch (e) {
-    if (e.fatal) fatal = e
-    return { id: rec.id, error: e.message }
-  }
-})
+let results
+if (MODE === 'triage' && BATCH > 1) {
+  const batches = chunk(pending, BATCH)
+  console.log(`triyaj toplu: ${pending.length} kayıt, ${batches.length} istek, grup ${BATCH}`)
+  const parts = await mapLimit(batches, CONC, async (batch) => {
+    if (fatal) return batch.map((rec) => ({ id: rec.id, error: 'skipped' }))
+    try {
+      const rows = await triageMany(batch)
+      doneCount += rows.length
+      if (doneCount % 40 === 0 || doneCount >= pending.length) console.log(`  ${doneCount}/${pending.length}`)
+      const got = new Set(rows.map((row) => String(row.id)))
+      return [
+        ...rows.map((row) => ({ ...row, error: null })),
+        ...batch.filter((rec) => !got.has(String(rec.id))).map((rec) => ({ id: rec.id, error: 'toplu yanıtta yok' })),
+      ]
+    } catch (e) {
+      if (e.fatal) fatal = e
+      return batch.map((rec) => ({ id: rec.id, error: e.message }))
+    }
+  })
+  results = parts.flat()
+} else {
+  results = await mapLimit(pending, CONC, async (rec) => {
+    if (fatal) return { id: rec.id, error: 'skipped' }
+    try {
+      const out = MODE === 'cards' ? await card(rec)
+        : MODE === 'briefs' ? await brief(rec)
+          : MODE === 'trials' ? await trialTitle(rec)
+            : await triage(rec)
+      doneCount += 1
+      if (doneCount % 20 === 0) console.log(`  ${doneCount}/${pending.length}`)
+      return { id: rec.id, ...out, error: null }
+    } catch (e) {
+      if (e.fatal) fatal = e
+      return { id: rec.id, error: e.message }
+    }
+  })
+}
 
 const merged = [...done.values(), ...results.filter((r) => !r.error)]
 await writeFile(OUT, merged.map((r) => JSON.stringify(r)).join('\n') + '\n', 'utf8')
 const errors = results.filter((r) => r.error)
 console.log(`tamamlanan ${merged.length}, hata ${errors.length}`)
 if (errors.length) console.log('örnek hata:', String(errors[0].error).slice(0, 200))
+if (usageCalls) {
+  console.log(`kullanım: ${usageCalls} istek, girdi ${usageIn}, çıktı ${usageOut} token, dosya ${USAGE}`)
+}
 if (fatal) process.exitCode = 1

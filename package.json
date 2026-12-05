@@ -11,8 +11,9 @@
     "test:search": "node --experimental-strip-types tests/search.test.mts",
     "test:provider": "node --test tests/provider.test.mjs",
     "test:pipeline": "python3 -m unittest discover -s pipeline/tests",
-    "check": "pnpm typecheck && pnpm test:search && pnpm test:provider && pnpm test:pipeline && pnpm build",
-    "pipeline:daily": "bash pipeline/run_daily.sh"
+    "check": "pnpm typecheck && pnpm test:search && pnpm test:provider && pnpm test:batch && pnpm test:pipeline && pnpm build",
+    "pipeline:daily": "bash pipeline/run_daily.sh",
+    "test:batch": "node --test tests/batch.test.mjs"
   },
   "dependencies": {
     "react": "^19.1.0",
