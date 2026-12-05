@@ -66,6 +66,8 @@ export default function App() {
           <>
             {issue.aiStatus === 'unavailable' ? (
               <p role="status">Bu sayı ham kaynak kayıtlarını içerir. Yapay zekâ değerlendirmesi ve Türkçe özetler kullanılamadı; kayıtların ilgisi doğrulanmadı.</p>
+            ) : issue.aiStatus === 'partial' ? (
+              <p role="status">Bu sayı kısmen değerlendirildi. Sınıflandırılmamış kayıtların göğüs cerrahisiyle ilgisi henüz doğrulanmadı.</p>
             ) : null}
             <Flow entries={entries} issueDate={issue.date} windowStart={issue.windowStart} />
           </>

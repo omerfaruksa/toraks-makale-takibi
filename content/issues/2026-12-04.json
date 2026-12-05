@@ -9,7 +9,7 @@
  "generatedAt": "2026-12-05T21:09:17+03:00",
  "stats": {
   "scanned": 1532,
-  "direct": 0,
+  "direct": 3,
   "indirect": 0,
   "offTopic": 0,
   "trials": 18,
@@ -328,12 +328,97 @@
    "count": 0
   }
  ],
- "direct": [],
+ "direct": [
+  {
+   "id": "43110022",
+   "titleTr": "Hava boşlukları boyunca yayılım pozitif, 2 cm veya daha küçük akciğer adenokarsinomunda sublobar rezeksiyon sonrası nüks riski örüntüleri",
+   "titleOrig": "Patterns of Recurrence Risk After Sublobar Resection in Spread Through Air Spaces Positive Lung Adenocarcinoma ≤2 cm.",
+   "journal": "Annals of Thoracic Surgery",
+   "entryDate": "2026-11-30",
+   "pmid": "43110022",
+   "doi": "10.1016/j.athoracsur.2026.11.009",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43110022/",
+   "tags": [
+    "Akciğer kanseri cerrahisi"
+   ],
+   "areaLabels": [
+    "Akciğer kanseri cerrahisi"
+   ],
+   "access": "abstract",
+   "design": "cohort",
+   "designLabel": "İki merkezli retrospektif kohort çalışması",
+   "summary": "Çalışma, hava boşlukları boyunca yayılım pozitif küçük akciğer adenokarsinomlarında lobektomi, segmentektomi ve wedge rezeksiyon sonrası nükssüz sağkalımı karşılaştırdı. Lobektomi, sublobar rezeksiyonlara göre daha iyi nükssüz sağkalımla ilişkiliydi. Düzeltilmiş analizde wedge rezeksiyon sonrası lokorejyonel nüks riski lobektomiye göre daha yüksekti; segmentektomi ile lobektomi arasında anlamlı fark bildirilmedi.",
+   "sample": "432 hasta: 142 lobektomi, 82 segmentektomi ve 208 wedge rezeksiyon",
+   "comparison": "Lobektomi, anatomik segmentektomi ve wedge rezeksiyon",
+   "outcomes": "Nükssüz sağkalım ve lokorejyonel nükssüz sağkalım",
+   "mainResult": "Beş yıllık nükssüz sağkalım lobektomide %84,3, sublobar rezeksiyonda %66,8 idi (p=0,005); düzeltilmiş analizde wedge rezeksiyonun lokorejyonel nüks açısından HR değeri 2,32 (%95 GA 1,40–3,86) idi.",
+   "followUp": "Medyan 49 ay",
+   "dataPeriod": "belirtilmemiş",
+   "verified": false,
+   "note": "Yapay zekâ değerlendirmesi; klinik uzman doğrulaması yapılmadı."
+  },
+  {
+   "id": "43110020",
+   "titleTr": "Klinik N0–N1 küçük hücreli dışı akciğer kanserinde loba özgü lenf nodu örneklemesi benzer patolojik nodal evre yükselmesi gösteriyor",
+   "titleOrig": "A Lobe-Specific Lymph Node Sampling Strategy Demonstrates Equivalent Pathologic Nodal Upstaging in Clinical N0-N1 Non-Small Cell Lung Cancer.",
+   "journal": "Annals of Thoracic Surgery",
+   "entryDate": "2026-11-30",
+   "pmid": "43110020",
+   "doi": "10.1016/j.athoracsur.2026.11.008",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43110020/",
+   "tags": [
+    "Akciğer kanseri cerrahisi"
+   ],
+   "areaLabels": [
+    "Akciğer kanseri cerrahisi"
+   ],
+   "access": "abstract",
+   "design": "cohort",
+   "designLabel": "Retrospektif kohort çalışması",
+   "summary": "Klinik N0–N1 küçük hücreli dışı akciğer kanseri rezeksiyonu yapılan hastalarda loba özgü ve istasyon temelli lenf nodu örnekleme stratejileri karşılaştırıldı. Düzeltilmiş nodal evre yükselmesi ve ameliyat sonrası komplikasyon oranlarında gruplar arasında fark saptanmadı.",
+   "sample": "3.565 hasta: 986 loba özgü, 1.837 istasyon temelli ve 742 her iki ölçütü de karşılamayan hasta",
+   "comparison": "Loba özgü örnekleme, istasyon temelli örnekleme ve iki ölçütü de karşılamayan örnekleme",
+   "outcomes": "Patolojik nodal evre yükselmesi ve ameliyat sonrası komplikasyonlar",
+   "mainResult": "Nodal evre yükselmesi loba özgü grupta %14,2 (OR 1,20; %95 GA 0,90–1,60), istasyon temelli grupta %12,5 (OR 1,03; %95 GA 0,79–1,35) ve diğer grupta %12,2 idi.",
+   "followUp": "belirtilmemiş",
+   "dataPeriod": "1 Temmuz 2021–31 Aralık 2024",
+   "verified": false,
+   "note": "Yapay zekâ değerlendirmesi; klinik uzman doğrulaması yapılmadı."
+  },
+  {
+   "id": "43103561",
+   "titleTr": "Lokal ileri küçük hücreli akciğer kanserinde cerrahi ile eş zamanlı kemoradyasyonun karşılaştırılması",
+   "titleOrig": "Surgery Versus Concurrent Chemoradiation for Locally Advanced Small Cell Lung Cancer.",
+   "journal": "Annals of Thoracic Surgery",
+   "entryDate": "2026-11-27",
+   "pmid": "43103561",
+   "doi": "10.1016/j.athoracsur.2026.11.007",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43103561/",
+   "tags": [
+    "Akciğer kanseri cerrahisi"
+   ],
+   "areaLabels": [
+    "Akciğer kanseri cerrahisi"
+   ],
+   "access": "abstract",
+   "design": "cohort",
+   "designLabel": "Ulusal veri tabanına dayalı retrospektif kohort çalışması",
+   "summary": "Lokal ileri küçük hücreli akciğer kanserinde cerrahi ve eş zamanlı kemoradyasyon sonrası genel sağkalım karşılaştırıldı. Cerrahi, düzeltilmiş analizde daha iyi genel sağkalımla ilişkili bulundu. Çalışma gözlemseldir; bu ilişki tek başına nedensellik göstermez.",
+   "sample": "3.285 hasta: 993 cerrahi ve 2.292 eş zamanlı kemoradyasyon",
+   "comparison": "Cerrahi ile eş zamanlı kemoradyasyon",
+   "outcomes": "Genel sağkalım",
+   "mainResult": "Beş yıllık genel sağkalım cerrahi grubunda %38,3 ve kemoradyasyon grubunda %30,1 idi (p<0,01); düzeltilmiş HR 0,87 (%95 GA 0,79–0,97; p=0,01).",
+   "followUp": "belirtilmemiş",
+   "dataPeriod": "2004–2021",
+   "verified": false,
+   "note": "Yapay zekâ değerlendirmesi; klinik uzman doğrulaması yapılmadı."
+  }
+ ],
  "trials": [
   {
    "nct": "NCT07968831",
    "title": "Awake, Non-Intubated Single-Port vs. Conventional Multi-Port VATS Pericardial Window",
-   "titleTr": "",
+   "titleTr": "Uyanık, entübe edilmemiş tek port VATS perikardiyal pencere ile geleneksel çok portlu yaklaşımın karşılaştırılması",
    "phase": "Uygulanamaz",
    "status": "Henüz kayıt almıyor",
    "date": "2026-12-02",
@@ -345,7 +430,7 @@
   {
    "nct": "NCT07934290",
    "title": "Hybrid Parasternal Intercostal Plane Block Versus No Block for Postoperative Analgesia After Cardiac Surgery Via Median Sternotomy",
-   "titleTr": "",
+   "titleTr": "Medyan sternotomiyle kalp cerrahisi sonrası analjezi için hibrit parasternal interkostal plan bloğu ile blok uygulanmamasının karşılaştırılması",
    "phase": "Uygulanamaz",
    "status": "Kayıt açık",
    "date": "2026-12-02",
@@ -357,7 +442,7 @@
   {
    "nct": "NCT06802627",
    "title": "Prehabilitation for Lung Cancer Patients Undergoing Lung Resection",
-   "titleTr": "",
+   "titleTr": "Akciğer rezeksiyonu geçirecek akciğer kanseri hastalarında prehabilitasyon",
    "phase": "Uygulanamaz",
    "status": "Davetle kayıt",
    "date": "2026-12-02",
@@ -369,7 +454,7 @@
   {
    "nct": "NCT07967063",
    "title": "External Tracheal Manipulation-Assisted Bronchial Blocker Placement in Thoracic Surgery",
-   "titleTr": "",
+   "titleTr": "Göğüs cerrahisinde dış trakeal manipülasyon yardımıyla bronşiyal blokör yerleştirilmesi",
    "phase": "Uygulanamaz",
    "status": "Henüz kayıt almıyor",
    "date": "2026-12-01",
@@ -381,7 +466,7 @@
   {
    "nct": "NCT07294755",
    "title": "The Impact of Intrapleural Block on Postoperative Pain Caused by Drainage Tubes After Thoracoscopic Surgery",
-   "titleTr": "",
+   "titleTr": "İntraplevral bloğun torakoskopik cerrahi sonrası drenaj tüplerine bağlı ağrı üzerine etkisi",
    "phase": "Uygulanamaz",
    "status": "Kayıt açık",
    "date": "2026-12-01",
@@ -393,7 +478,7 @@
   {
    "nct": "NCT07659483",
    "title": "Cerebral Oximetry-Guided Low FiO2 Strategies in Thoracic Surgery.",
-   "titleTr": "",
+   "titleTr": "Göğüs cerrahisinde serebral oksimetri rehberliğinde düşük FiO2 stratejileri",
    "phase": "Uygulanamaz",
    "status": "Kayıt açık",
    "date": "2026-12-01",
@@ -405,7 +490,7 @@
   {
    "nct": "NCT07516379",
    "title": "GRAfT 2.0. A Multimodal Prospective Approach to Define the Mechanisms and Clinical Features of Acute and Chronic Rejection in Lung Transplantation",
-   "titleTr": "",
+   "titleTr": "GRAfT 2.0: Akciğer naklinde akut ve kronik rejeksiyonun mekanizmalarını ve klinik özelliklerini belirlemeye yönelik çok modlu prospektif yaklaşım",
    "phase": "belirtilmemiş",
    "status": "Kayıt açık",
    "date": "2026-12-01",
@@ -417,7 +502,7 @@
   {
    "nct": "NCT07028593",
    "title": "Effects of Ciprofol on Myocardial Injury After Non-cardiac Surgery in Video-Assisted Thoracoscopic Surgery",
-   "titleTr": "",
+   "titleTr": "Video yardımlı torakoskopik cerrahide kardiyak olmayan cerrahi sonrası miyokard hasarı üzerine ciprofolün etkileri",
    "phase": "Faz 4",
    "status": "Kayıt açık",
    "date": "2026-12-01",
@@ -429,7 +514,7 @@
   {
    "nct": "NCT07729488",
    "title": "ESPB Versus SPSIPB for Quality of Recovery After Video-Assisted Thoracoscopic Surgery",
-   "titleTr": "",
+   "titleTr": "Video yardımlı torakoskopik cerrahi sonrası iyileşme kalitesi açısından ESPB ile SPSIPB'nin karşılaştırılması",
    "phase": "Uygulanamaz",
    "status": "Kayıt açık",
    "date": "2026-12-01",
@@ -441,7 +526,7 @@
   {
    "nct": "NCT07929441",
    "title": "Retro-SCTL Space Block vs Rhomboid Intercostal Block for Analgesia After Modified Radical Mastectomy",
-   "titleTr": "",
+   "titleTr": "Modifiye radikal mastektomi sonrası analjezi için retro-SCTL boşluk bloğu ile romboid interkostal bloğun karşılaştırılması",
    "phase": "Uygulanamaz",
    "status": "Kayıt açık",
    "date": "2026-12-01",
@@ -489,7 +574,7 @@
   {
    "nct": "NCT06897501",
    "title": "Postoperative Vocal Cord Palsy Between Double-lumen Endobronchial Tube and Bronchial Blocker for Robot-assisted Esophagectomy",
-   "titleTr": "",
+   "titleTr": "Robot yardımlı özofajektomide çift lümenli endobronşiyal tüp ile bronşiyal blokör arasında ameliyat sonrası ses teli felci karşılaştırması",
    "phase": "Uygulanamaz",
    "status": "Kayıt açık",
    "date": "2026-11-30",
@@ -501,7 +586,7 @@
   {
    "nct": "NCT07527702",
    "title": "Low (-4) vs Physiologic (-8) Pressure Digital Continuous Suction After Lung Resection",
-   "titleTr": "",
+   "titleTr": "Akciğer rezeksiyonu sonrası düşük (-4) ve fizyolojik (-8) basınçlı dijital sürekli aspirasyonun karşılaştırılması",
    "phase": "Uygulanamaz",
    "status": "Tamamlandı",
    "date": "2026-11-30",
@@ -513,7 +598,7 @@
   {
    "nct": "NCT07238348",
    "title": "Analgesic Effectiveness of SPSIPB Versus Thoracic Epidural and Systemic Opioid Analgesia After VATS (SPSIPB-VATS)",
-   "titleTr": "",
+   "titleTr": "VATS sonrası SPSIPB'nin torasik epidural ve sistemik opioid analjezisiyle analjezik etkinlik açısından karşılaştırılması (SPSIPB-VATS)",
    "phase": "belirtilmemiş",
    "status": "Tamamlandı",
    "date": "2026-11-30",
@@ -525,7 +610,7 @@
   {
    "nct": "NCT01352949",
    "title": "Stereophotogrammetry of the Torso in Healthy Individuals and Patients With Scoliosis, Chest Wall Deformations, or Obesity",
-   "titleTr": "",
+   "titleTr": "Sağlıklı bireylerde ve skolyoz, göğüs duvarı deformiteleri veya obezitesi olan hastalarda gövdenin stereofotogrametrisi",
    "phase": "belirtilmemiş",
    "status": "Tamamlandı",
    "date": "2026-11-30",
@@ -537,7 +622,7 @@
   {
    "nct": "NCT00242723",
    "title": "Evaluation of Cell Changes in Blood and Tissue in Cancers of the Lung, Esophagus and Lung Lining",
-   "titleTr": "",
+   "titleTr": "Akciğer, özofagus ve akciğer zarı kanserlerinde kan ve dokudaki hücresel değişikliklerin değerlendirilmesi",
    "phase": "belirtilmemiş",
    "status": "Kayıt açık",
    "date": "2026-11-30",
@@ -612,25 +697,11 @@
    "pmid": "43110023"
   },
   {
-   "title": "Patterns of Recurrence Risk After Sublobar Resection in Spread Through Air Spaces Positive Lung Adenocarcinoma ≤2 cm.",
-   "journal": "Annals of Thoracic Surgery",
-   "date": "2026-11-30",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/43110022/",
-   "pmid": "43110022"
-  },
-  {
    "title": "Universal Preoperative Brain MRI in Neonatal Cardiac Surgery: A 0.6% Yield Worth the Risk?",
    "journal": "Annals of Thoracic Surgery",
    "date": "2026-11-30",
    "url": "https://pubmed.ncbi.nlm.nih.gov/43110021/",
    "pmid": "43110021"
-  },
-  {
-   "title": "A Lobe-Specific Lymph Node Sampling Strategy Demonstrates Equivalent Pathologic Nodal Upstaging in Clinical N0-N1 Non-Small Cell Lung Cancer.",
-   "journal": "Annals of Thoracic Surgery",
-   "date": "2026-11-30",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/43110020/",
-   "pmid": "43110020"
   },
   {
    "title": "Real-Time Electrochemical Monitoring of Solid Electrolyte Interphase via Lithium Ethoxide Intermediates.",
@@ -645,13 +716,6 @@
    "date": "2026-11-29",
    "url": "https://pubmed.ncbi.nlm.nih.gov/43108093/",
    "pmid": "43108093"
-  },
-  {
-   "title": "Surgery Versus Concurrent Chemoradiation for Locally Advanced Small Cell Lung Cancer.",
-   "journal": "Annals of Thoracic Surgery",
-   "date": "2026-11-27",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/43103561/",
-   "pmid": "43103561"
   },
   {
    "title": "The STS Intermacs Risk Model: Strong for benchmarking, one side of the coin for treatment decisions.",
@@ -12027,7 +12091,7 @@
    "source": "Crossref"
   }
  ],
- "aiStatus": "unavailable",
+ "aiStatus": "partial",
  "coverage": [
   {
    "journal": "Annals of Thoracic Surgery",

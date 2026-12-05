@@ -13,7 +13,7 @@ Bu proje literatür keşif ve okuma aracıdır; klinik karar desteği veya hasta
 - `content/memo/`: hassas olmayan sınıflandırma/kart kararlarını yeniden kullanmaya yarayan model belleği.
 - `pipeline/.work/`, `pipeline/.cache/`: geçici çalışma ve ağ önbellekleri; depoya eklenmemelidir.
 
-Site GitHub Pages üzerinde yayımlanır. `.github/workflows/daily.yml`, varsayılan dalda etkinleştirildiğinde günlük taramayı ve Pages yayınını başlatır.
+GitHub Pages yayını kullanıcı isteğiyle kapatılmıştır. `.github/workflows/daily.yml` günlük ham kaynak taramasını sürdürür; siteyi yayımlamaz.
 
 ## Yerel kurulum ve kontroller
 
@@ -34,7 +34,7 @@ PubMed için isteğe bağlı NCBI API anahtarı `NCBI_API_KEY` ortam değişkeni
 
 Yapay zekâ destekli tam tarama bir LLM sağlayıcısına ait API anahtarı ve harici kaynaklara ağ erişimi gerektirir; ilk çalıştırma ücret/kota doğurabilir.
 
-Desteklenen LLM sağlayıcıları `openai`, `gemini` ve OpenAI uyumlu `custom` uç noktalarıdır. Örnek PowerShell ayarı:
+Desteklenen LLM sağlayıcıları `openai`, `gemini`, `anthropic` ve OpenAI uyumlu `custom` uç noktalarıdır. Claude için `LLM_PROVIDER=anthropic`, `ANTHROPIC_API_KEY` ve Claude ile uyumlu `MODEL_FAST` ve `MODEL_DEEP` değerleri gerekir. Bu sağlayıcı desteği günlük otomasyona veya Copilot yedeğine henüz bağlı değildir. Örnek PowerShell ayarı:
 
 ```powershell
 $env:LLM_PROVIDER = "openai"
@@ -54,9 +54,11 @@ ClinicalTrials.gov artık ayrı `scan_trials` aşamasıdır. Tüm aşamalar çal
 
 `--raw` seçeneği AI aşamalarını atlayarak kayıtları açıkça **sınıflandırılmadı** etiketiyle sayı dosyasına koyar. Kaynak taraması eksikse ham sayı da üretilmez. Kalıcı ham tarama durumunda özet metinleri saklanmaz.
 
-Günlük iş akışı Türkiye saatiyle 07.00'de veya elle çalışır; son mevcut sayıdan bugüne kadar eksik sayıları sırayla üretir. Mevcut sayıları değiştirmez. Başarılı tarama durumunu `content/state/` altında saklar, güncellemeleri varsayılan dala kaydeder ve Pages yayınını tetikler. Kaynak hatası, tutarsız durum veya bir başka değişiklikle çakışma halinde yayın yapılmaz; hata GitHub Actions'ta görünür. GitHub Actions zamanlamaları gecikebilir; kesintiden sonraki çalıştırma eksik sayıları tamamlamayı dener. GitHub'da Actions'ın içerik yazma ve iş akışı tetikleme yetkilerine ihtiyacı vardır.
+Günlük iş akışı Türkiye saatiyle 07.00'de veya elle çalışır; son mevcut sayıdan bugüne kadar eksik sayıları sırayla üretir. Mevcut sayıları değiştirmez. Başarılı tarama durumunu `content/state/` altında saklar ve güncellemeleri varsayılan dala kaydeder; Pages yayınını tetiklemez. Kaynak hatası, tutarsız durum veya başka bir değişiklikle çakışma halinde güncelleme yapılmaz; hata GitHub Actions'ta görünür. GitHub Actions zamanlamaları gecikebilir; kesintiden sonraki çalıştırma eksik sayıları tamamlamayı dener.
 
-Günlük otomasyon yapay zekâ kullanmaz; arşivdeki eski değerlendirilmiş sayılar korunur. Copilot bağlantısı küçük bir denemede yanıt verdi, ancak istek sınırı ve kullanım maliyeti netleşmeden üretim hattına bağlanmadı.
+Günlük otomasyon yapay zekâ kullanmaz. `pipeline/copilot_titles.py` Copilot ile başlık çevirisi ve sınıflandırma için hazırlanan deneysel bir çalışmadır; toplu canlı denemesi tamamlanmadığı için iş akışına bağlı değildir. Eksik değerlendirmeler sınıflandırılmamış olarak korunur.
+
+Copilot kullanımı, `COPILOT_GITHUB_TOKEN` sırrına bağlı hesabın kullanım hakkını tüketir. Etkinleştirmeden önce toplu deneme ve harcama sınırının doğrulanması gerekir.
 
 Dört ScienceDirect RSS akışında kayıt düzeyinde standart tarih bulunmadığı ve yayıncı kullanım koşullarında metin/veri madenciliğiyle ilgili haklarını saklı tuttuğu için bu akışlar otomatik kullanılmaz. Bunun yerine bu dergiler için Crossref'ten yalnız üst veri istenir. Crossref kapsamı RSS ile aynı olmak zorunda değildir; bazı kayıtlar gecikebilir veya eksik kalabilir.
 

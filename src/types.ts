@@ -179,7 +179,8 @@ export interface Issue {
   unavailable?: TitleOnly[]
   external?: ExternalItem[]
   unclassified?: TitleOnly[]
-  aiStatus?: 'unavailable' | 'processed'
+  reviewedTitles?: TitleOnly[]
+  aiStatus?: 'unavailable' | 'partial' | 'processed'
   coverage?: Coverage[]
   sources: {
     scanned: string[]

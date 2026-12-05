@@ -139,6 +139,15 @@ def _off_topic(off_topic: list[dict]) -> list[str]:
         out.append(f"- {item['title']} — {item['journal']}")
     return out + [""]
 
+def _reviewed_titles(items: list[dict]) -> list[str]:
+    if not items:
+        return []
+    out = ["## Değerlendirilmiş başlıklar", ""]
+    for item in items:
+        title = item.get("titleTr") or item["title"]
+        out.append(f"- **{title}** — {item['journal']} · {item['interest']} · {item.get('note', '')}")
+    return out + [""]
+
 
 def _sources(sources: dict, unavailable: list[dict]) -> list[str]:
     out = ["## 6. Taranan kaynaklar ve erişilemeyenler", "", "**Taranan**", ""]
@@ -181,10 +190,22 @@ def render(issue: dict) -> str:
         ])
         return "\n".join(head + overview + _trials(issue.get("trials") or [])
                          + _sources(issue.get("sources") or {}, [])) + "\n"
+    if issue.get("aiStatus") == "partial":
+        overview = _overview([
+            "Bu sayı kısmen değerlendirildi; kalan kayıtların göğüs cerrahisiyle ilgisi doğrulanmadı.",
+            f"Sınıflandırılmamış kayıt: **{len(issue.get('unclassified') or [])}**",
+            f"Taranan PubMed kaydı: **{stats['scanned']}** · PubMed dışı kayıt: **{stats['external']}**",
+            f"Değerlendirilen doğrudan kayıt: **{stats['direct']}**",
+        ])
+        return "\n".join(head + overview + _direct(direct) + _reviewed_titles(issue.get("reviewedTitles") or [])
+                         + _trials(issue.get("trials") or [])
+                         + _sources(issue.get("sources") or {}, [])) + "\n"
     overview = _overview([
         f"Taranan PubMed kaydı: **{stats['scanned']}**",
-        f"Doğrudan: **{len(direct)}** (son 24 saatte eklenen {len(fresh)}) · "
-        f"Dolaylı: **{len(_indirect_items(issue))}** · Konu dışı: **{stats['offTopic']}**",
+        f"Doğrudan: **{len(direct) + sum(x['interest'] in ('dogrudan', 'video_olgu') for x in issue.get('reviewedTitles') or [])}** "
+        f"(son 24 saatte eklenen {len(fresh)}) · "
+        f"Dolaylı: **{len(_indirect_items(issue)) + sum(x['interest'] == 'dolayli' for x in issue.get('reviewedTitles') or [])}** · "
+        f"Konu dışı: **{stats['offTopic']}**",
         f"Kardiyak içerik (kapsam dışı): {len(issue.get('cardiac') or [])}",
         f"Klinik araştırma: {stats['trials']} (iki haftada bir taranır) · "
         f"PubMed dışı kayıt: {stats['external']}",
@@ -192,7 +213,7 @@ def render(issue: dict) -> str:
         f"{stats['journalsWithRecords']} dergide kayıt var",
         f"Türkiye bağlantılı doğrudan kayıt: {stats.get('turkey', 0)}",
     ])
-    return "\n".join(head + overview + _body(issue)) + "\n"
+    return "\n".join(head + overview + _body(issue) + _reviewed_titles(issue.get("reviewedTitles") or [])) + "\n"
 
 
 def write(issue: dict, path: Path | None = None) -> Path:

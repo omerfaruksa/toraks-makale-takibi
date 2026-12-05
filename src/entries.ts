@@ -116,6 +116,30 @@ export function buildEntries(issue: Issue): Entry[] {
     out.push({ ...base, search: searchOf(base) })
   }
 
+  for (const item of issue.reviewedTitles || []) {
+    const kinds: Record<string, Kind> = {
+      dogrudan: 'dogrudan', dolayli: 'dolayli', kardiyak: 'kardiyak',
+      konu_disi: 'konu_disi', video_olgu: 'dogrudan',
+    }
+    const kind = kinds[item.interest || '']
+    if (!kind) continue
+    const base: Omit<Entry, 'search'> = {
+      id: `h-${item.pmid || item.doi || item.url}`,
+      kind,
+      date: item.date,
+      title: item.titleTr || item.title,
+      titleOrig: item.titleTr && item.titleTr !== item.title ? item.title : undefined,
+      journal: item.journal,
+      url: item.url,
+      areas: [],
+      approaches: [],
+      themes: [],
+      rows: pack([row('source', 'Kaynak', item.source || 'PubMed')]),
+      note: item.note,
+    }
+    out.push({ ...base, search: searchOf(base) })
+  }
+
   for (const study of issue.direct) {
     const base: Omit<Entry, 'search'> = {
       id: `d-${study.id}`,
