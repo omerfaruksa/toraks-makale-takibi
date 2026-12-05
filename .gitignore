@@ -1,0 +1,10 @@
+node_modules/
+dist/
+pipeline/.work/
+*.tsbuildinfo
+*.log
+.DS_Store
+__pycache__/
+.ruff_cache/
+pipeline/.cache/
+content/reports/*.tmp
