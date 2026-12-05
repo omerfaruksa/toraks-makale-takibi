@@ -8,3 +8,5 @@ __pycache__/
 .ruff_cache/
 pipeline/.cache/
 content/reports/*.tmp
+.vercel
+.env*
