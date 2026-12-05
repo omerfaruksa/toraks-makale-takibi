@@ -43,3 +43,4 @@ Bağlantı kurulursa izlenecek yol:
 - Üretim adresi herkese açıktır; önizleme dağıtımları Vercel kimlik doğrulaması ister.
 - `dist/` her gün yeniden derlendiği için eski sayı dosyaları da yüklenir; sayı başına yaklaşık 0,5-1 MB JS parçası oluşur.
 - Yayın doğrulaması: `python3 /home/ubuntu/skills/literature-tracking-site/scripts/smoke_site.py --url https://toraks.vercel.app/ --search gogus`.
+Asıl yayın Manus'tur; Vercel aynı sayıların kopyasıdır. Bu yüzden sıra Manus, sonra Vercel şeklindedir. Betikler ayrı dosyalarda durur, birbirini çağırmaz.
