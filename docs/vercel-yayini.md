@@ -15,15 +15,17 @@ Site iki yerde yayınlanır: Manus (`https://toraks.manus.space`) ve Vercel (`ht
 
 ## Günlük akış
 
-`bash pipeline/run_daily.sh` çalıştırıldığında sırasıyla:
+Tarama tek yapılır, yayınlar ayrı yürür. Üç betik birbirine karışmaz:
 
-1. Son 24 saat taranır, sayı üretilir (`python3 pipeline/run.py --cadence daily --report`).
-2. `pnpm build` ile `dist/` yeniden derlenir.
-3. `pipeline/deploy_vercel.sh` çalışır: `dist/` içeriği `.vercel/output/static` altına kopyalanır, `vercel deploy --prebuilt --prod` ile `toraks` projesine yüklenir.
-4. Yükleme başarısız olursa günlük akış durmaz; hata `pipeline/.work/run.log` dosyasına yazılır.
+| Adım | Betik | İş |
+| --- | --- | --- |
+| 1. Tarama | `bash pipeline/run_daily.sh` | Son 24 saati tarar, sayıyı üretir. Yayın yapmaz. |
+| 2. Manus | `bash pipeline/publish_manus.sh` | Sayıyı doğrular, değişikliği işler, `origin` ve `gh` depolarına iter. |
+| 3. Vercel | `bash pipeline/deploy_vercel.sh` | Siteyi derler, `toraks` projesine üretim olarak yükler. |
 
-Dağıtımı tek seferlik kapatmak için: `VERCEL_DEPLOY=0 bash pipeline/run_daily.sh`.
-Yalnızca yayını yenilemek için: `pnpm build && bash pipeline/deploy_vercel.sh`.
+2 ve 3 numaralı adımlar aynı sayı dosyalarını kullanır; Vercel için ayrıca tarama yapılmaz. İki adım birbirinden bağımsız çalışır, biri başarısız olduğunda diğerini etkilemez.
+
+Yalnızca bir yayını yenilemek için ilgili betiği tek başına çalıştırmak yeterlidir. Vercel betiği derlemeyi kendi yapar; derlemeyi atlamak için `VERCEL_SKIP_BUILD=1`.
 
 ## Neden Git bağlantısı değil
 
@@ -33,7 +35,7 @@ Bağlantı kurulursa izlenecek yol:
 1. https://vercel.com/account/login-connections → GitHub → Connect.
 2. Vercel panelinde proje ayarlarından Git deposu bağlanır (`omerfaruksa/toraks-makale-takibi`, üretim dalı `main`).
 3. Çerçeve `Vite`, çıktı klasörü `dist`, derleme komutu `pnpm build` olarak ayarlanır.
-4. `run_daily.sh` içindeki Vercel adımı `VERCEL_DEPLOY=0` ile kapatılır; güncelleme yalnızca depoya itme ile akar.
+4. `deploy_vercel.sh` çağrısı kaldırılır; güncelleme yalnızca depoya itme ile akar.
 
 ## Sınırlar ve notlar
 

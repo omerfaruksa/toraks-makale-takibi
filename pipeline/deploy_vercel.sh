@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Derlenmiş siteyi (dist/) Vercel'deki toraks projesine üretim olarak yükler.
+# Vercel yayını: siteyi derler (dist/) ve Vercel'deki toraks projesine üretim olarak yükler.
+# Tarama yapmaz; content/issues altındaki mevcut sayıları kullanır.
 # Token sırası: VERCEL_TOKEN ortam değişkeni, sonra pipeline/.work/vercel.token dosyası.
-# Ön koşul: pnpm build ile üretilmiş dist/ ve depo kökünde .vercel/project.json.
+# Ön koşul: depo kökünde .vercel/project.json (vercel link --project toraks).
 # Kullanım: bash pipeline/deploy_vercel.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -14,12 +15,17 @@ if [ -z "$TOKEN" ]; then
   echo "VERCEL_TOKEN bulunamadı; dağıtım atlandı." >&2
   exit 1
 fi
-if [ ! -f dist/index.html ]; then
-  echo "dist/index.html yok; önce pnpm build çalıştırın." >&2
-  exit 1
-fi
 if [ ! -f .vercel/project.json ]; then
   echo ".vercel/project.json yok; vercel link --project toraks gerekli." >&2
+  exit 1
+fi
+
+# Derleme her koşuda yapılır: yayın, depodaki en güncel sayılarla aynı olur.
+if [ "${VERCEL_SKIP_BUILD:-0}" != "1" ]; then
+  pnpm build
+fi
+if [ ! -f dist/index.html ]; then
+  echo "dist/index.html yok; derleme başarısız." >&2
   exit 1
 fi
 
