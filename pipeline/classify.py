@@ -7,6 +7,7 @@ kuralları burada, kodda uygulanır (A grubunda konu dışı kalmaz, D grubu ba�
 from __future__ import annotations
 
 import json
+import os
 
 import journals
 import llm
@@ -42,9 +43,15 @@ def _triage(items: list[dict], out_name: str, model: str, label: str,
     return {r["id"]: r for r in rows if not r.get("error") and r.get("id") in wanted}
 
 
+# İkinci geçiş kapsamı: "all" (Doğrudan + Dolaylı + cerrahi anahtar sözcüklü konu dışı)
+# veya "direct" (Dolaylı atlanır). Varsayılan ölçümle belirlenir; PASS2_SCOPE ile değişir.
+PASS2_SCOPE = os.environ.get("PASS2_SCOPE", "all").strip().lower()
+
+
 def _candidates(records: list[dict], first: dict[str, dict],
-                payloads: dict[str, dict]) -> list[dict]:
-    """İkinci geçiş yalnızca Doğrudan/Dolaylı ve cerrahi anahtar sözcüklü kayıtlara."""
+                payloads: dict[str, dict], scope: str | None = None) -> list[dict]:
+    """İkinci geçiş adayları: Doğrudan, (kapsam açıksa) Dolaylı ve cerrahi anahtar sözcüklü kayıtlar."""
+    active = (scope or PASS2_SCOPE or "all").strip().lower()
     out = []
     for rec in records:
         hit = first.get(rec["pmid"])
@@ -52,7 +59,7 @@ def _candidates(records: list[dict], first: dict[str, dict],
             continue
         interest = hit.get("interest")
         text = f"{rec.get('title', '')} {rec.get('abstract', '')}"
-        if interest in ("dogrudan", "dolayli") or (
+        if interest == "dogrudan" or (interest == "dolayli" and active != "direct") or (
                 interest == "konu_disi" and rules.SURGICAL_KEYWORD.search(text)):
             out.append({"id": rec["pmid"], "payload": payloads[rec["pmid"]]})
     return out
@@ -72,8 +79,9 @@ def run(records: list[dict]) -> dict:
     print(f"  birinci geçiş: {len(first)}/{len(todo)}")
 
     second_items = _candidates([r for r in records if r["pmid"] in first], first, payloads)
-    # İkinci geçiş sınır kararları verdiği için daha küçük gruplarla sorulur.
-    second = _triage(second_items, "classify_pass2.jsonl", MODEL_DEEP, "ikinci geçiş", batch=4)
+    # Derin modelde 4'lü grup tek çağrı bütçesini aşıyor (sağlayıcı reddediyor);
+    # ikinci geçiş tek kayıtla sorulur, kayıt sayısı günde ~50 olduğu için maliyeti sınırlı.
+    second = _triage(second_items, "classify_pass2.jsonl", MODEL_DEEP, "ikinci geçiş", batch=1)
     print(f"  ikinci geçiş: {len(second)}/{len(second_items)}")
 
     final = dict(cached)

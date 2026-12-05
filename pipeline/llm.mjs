@@ -5,6 +5,7 @@
  * Kullanım:
  *   node pipeline/llm.mjs triage <input.json> <out.jsonl> [model]
  *   node pipeline/llm.mjs cards  <input.json> <out.jsonl> [model]
+ *   node pipeline/llm.mjs verify <input.json> <out.jsonl> [model]
  *   node pipeline/llm.mjs briefs <input.json> <out.jsonl> [model]
  *   node pipeline/llm.mjs trials <input.json> <out.jsonl> [model]
  *
@@ -22,7 +23,7 @@ import { chunk, collectBatch } from './batch.mjs'
 
 const [, , MODE, IN, OUT, MODEL_ARG] = process.argv
 if (!MODE || !IN || !OUT) {
-  console.error('kullanım: llm.mjs <triage|cards|briefs|trials> <input.json> <out.jsonl> [model]')
+  console.error('kullanım: llm.mjs <triage|cards|verify|briefs|trials> <input.json> <out.jsonl> [model]')
   process.exit(2)
 }
 
@@ -269,6 +270,9 @@ async function triageMany(batch) {
   return [...rows, ...repaired]
 }
 
+const CARD_EFFORT = process.env.CARD_EFFORT || 'medium'
+
+/** Kart üretimi. Doğrulama ayrı modda, yalnız gerekli kartlarda çalışır. */
 async function card(rec) {
   const gen = await chatLogged('cards', {
     model: MODEL,
@@ -278,21 +282,25 @@ async function card(rec) {
     ],
     response_format: { type: 'json_schema', json_schema: { name: 'card', strict: true, schema: schemas.card } },
     max_completion_tokens: 2000,
-    reasoning: { effort: 'medium' },
+    reasoning: { effort: CARD_EFFORT },
   })
-  const draft = JSON.parse(messageText(gen))
+  return { card: JSON.parse(messageText(gen)) }
+}
+
+/** Kart doğrulama: özetle karşılaştırır, düzeltilmiş kartı döndürür. */
+async function verifyCard(rec) {
   const ver = await chatLogged('verify', {
     model: MODEL,
     messages: [
       { role: 'system', content: VERIFY_SYSTEM },
-      { role: 'user', content: JSON.stringify({ ozet: rec.payload.ozet, kart: draft }) },
+      { role: 'user', content: JSON.stringify({ ozet: rec.payload.ozet, kart: rec.payload.kart }) },
     ],
     response_format: { type: 'json_schema', json_schema: { name: 'verify', strict: true, schema: schemas.verify } },
     max_completion_tokens: 2000,
     reasoning: { effort: 'low' },
   })
   const { mismatches, ...verified } = JSON.parse(messageText(ver))
-  return { card: verified, mismatches }
+  return { card: verified, mismatches: mismatches || [] }
 }
 
 async function trialTitle(rec) {
@@ -348,9 +356,10 @@ if (MODE === 'triage' && BATCH > 1) {
     if (fatal) return { id: rec.id, error: 'skipped' }
     try {
       const out = MODE === 'cards' ? await card(rec)
-        : MODE === 'briefs' ? await brief(rec)
-          : MODE === 'trials' ? await trialTitle(rec)
-            : await triage(rec)
+        : MODE === 'verify' ? await verifyCard(rec)
+          : MODE === 'briefs' ? await brief(rec)
+            : MODE === 'trials' ? await trialTitle(rec)
+              : await triage(rec)
       doneCount += 1
       if (doneCount % 20 === 0) console.log(`  ${doneCount}/${pending.length}`)
       return { id: rec.id, ...out, error: null }

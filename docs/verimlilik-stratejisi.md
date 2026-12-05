@@ -120,4 +120,26 @@ Dalga 1 kapısı 127 kayıtla ölçüldü, gerçekleşen maliyet 16 toplu istek 
 
 **Kalan risk.** Sınıflar arasında yaklaşık %2,5 kalıcı kayma var; kaymanın görüldüğü sınıflar ikinci geçişte derin modelle yeniden değerlendiriliyor. Yeni bir günlük koşuda doğrudan sayısı önceki günlere göre belirgin saparsa `TRIAGE_BATCH=1` ile tek tek davranışa dönülür.
 
-**Sıradaki dalga.** Kart tarafı (L4 koşullu doğrulama, L5 efor) henüz uygulanmadı; Dalga 0 ölçümü birkaç gün kart ve doğrulama maliyetini gerçek sayılarla gösterdikten sonra uygulanacak.
+**Sıradaki dalga.** Dalga 2 ve 3 uygulandı ve ölçüldü; sonuçlar 10. bölümde. İkisi de tasarruf getirmedi, dört kaldıraç kanıtla kapatıldı.
+
+
+## 10. Dalga 2 ve Dalga 3 ölçüm sonuçları (5 Aralık 2026)
+
+**L4, koşullu kart doğrulaması: reddedildi.** Sekiz doğrudan kayıt için kart üretildi, hepsi modelle doğrulandı. Doğrulama sekiz kartın sekizinde alan değiştirdi; deterministik sayı denetimi bu sekiz kartın hiçbirini işaretlemedi. Yani koşullu doğrulama tasarruf değil, sessiz kalite kaybı olurdu. Doğrulamanın yaptığı düzeltmeler gerçek: bir kartta eksik olan "9 merkez" bilgisi eklendi, bir kartta tasarım etiketi düzeltildi, bir kartta P değeri bağlamı ayrıldı. Karar: her yeni kart doğrulanır. Seçmeli mod `CARD_VERIFY=selective` bayrağıyla duruyor, varsayılan değil.
+
+**Hızlı modelle doğrulama: reddedildi.** Aynı sekiz kart hızlı modelle doğrulandığında yedisinde sayı kümesi derin doğrulamadan farklı çıktı. Doğrulama derin modelde kalıyor.
+
+**L5, çıkarım eforunu düşürme: uygulanmadı.** Kart projenin çekirdek çıktısı; çıktı belirteci tasarrufu toplamın küçük bir parçası, kalite riski ise doğrudan kullanıcıya görünen alanda. Risk kabul edilmedi, efor medium olarak kaldı (`CARD_EFFORT` ile değiştirilebilir).
+
+**L3, ikinci geçişi daraltma: reddedildi.** Toplu triyajda dolaylı çıkan 17 kayıt derin modelle yeniden soruldu: dokuzu sınıf değiştirdi, beşi doğrudana yükseldi. Daraltma bu beş kaydı kart aşamasından düşürürdü. Kapsam `all` olarak kaldı (`PASS2_SCOPE`).
+
+**L7, kural ön filtre: reddedildi.** D grubu günlük kayıtların yaklaşık %6'sı, günde yaklaşık on kayıt. Editoryal, düzeltme ve yorum ayrımı veride tek etikette birleşmiş (4 Aralık sayısında 84 kayıt); kural bu kayıtları kanıtsız olarak başka sınıfa taşırdı. Kazanç üç istek, risk davranış değişikliği. Uygulanmadı.
+
+**Bulunan ve düzeltilen iki kusur:**
+
+1. Derin modelde dörtlü toplu triyaj sağlayıcının tek çağrı bütçesini aşıyor ("request exceeds single-call budget"). Günlük koşuda ikinci geçiş her gün hata verip onarım geçişine düşecekti; bu, günde yaklaşık 55 boşa çağrı demekti. İkinci geçiş tek kayıtla çalışacak biçimde düzeltildi.
+2. Kart doğrulaması PMID ile anahtarlanıyordu. Aynı makale için yeni bir taslak üretildiğinde eski doğrulama satırı yeniden kullanılabilirdi. Kimlik artık taslağın parmak izini taşıyor.
+
+**Kod durumu.** Kart üretimi ve doğrulaması ayrı işçi modları (`cards`, `verify`). Varsayılan davranış eskisiyle aynı: üret, sonra doğrula. Bayraklar: `CARD_VERIFY`, `CARD_VERIFY_AUDIT`, `CARD_EFFORT`, `PASS2_SCOPE`, `TRIAGE_BATCH`, `TRIAGE_ABSTRACT_CHARS`. Test sayısı 85'ten 95'e çıktı.
+
+**Genel sonuç.** Dört kaldıraç ölçümle kapatıldı, iki gerçek kusur düzeltildi. Kalıcı tasarruf Dalga 1'de: triyajda kayıt başına girdi 1.359'dan 599 tokena indi. Kart ve ikinci geçiş tarafında kaliteyi koruyan bir tasarruf yolu ölçümlerde çıkmadı; bu iki aşama toplam girdinin yaklaşık üçte biri ve şimdilik olduğu gibi kalıyor.
