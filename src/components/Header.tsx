@@ -82,7 +82,7 @@ export default function Header({
   return (
     <header className={`site-header ${compact ? 'is-compact' : ''}`}>
       <div className="shell header-inner">
-        <a className="wordmark" href="/" aria-label="Göğüs Cerrahisi Literatürü">
+        <a className="wordmark" href={import.meta.env.BASE_URL} aria-label="Göğüs Cerrahisi Literatürü">
           <svg className="wordmark-mark" viewBox="0 0 32 32" aria-hidden="true">
             <rect x="6.5" y="4.5" width="19" height="23" rx="2.6" fill="none" stroke="currentColor" strokeWidth="1.8" />
             <path d="M10.6 10.4h10.8M10.6 15h10.8M10.6 19.6h6.4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />

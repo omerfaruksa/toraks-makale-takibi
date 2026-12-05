@@ -64,6 +64,8 @@ Dört ScienceDirect RSS akışında kayıt düzeyinde standart tarih bulunmadı�
 
 Çalıştırmak için önce kodun varsayılan dala aktarılması, ardından GitHub Actions Secrets içine `MANUS_API_KEY` eklenmesi gerekir. GitHub Actions'ta **Manus API pilot → Run workflow** seçilir. Her tetikleme yeni bir görev açar ve kredi tüketebilir; sabit bir kredi üst sınırı garanti edilmez. Sonuçta görevin bildirdiği kredi kullanımı gösterilir. Zaman aşımında görev durdurulmaya çalışılır; çalıştırma aniden kesilirse veya durdurma başarısız olursa Manus hesabından görevin hâlâ çalışıp çalışmadığını kontrol edin.
 
+Yeni oluşturulan bir görev, henüz başlamadan `waiting` durumunda görünebilir. Deneme yalnızca bir durum olayı gerçekten girdi veya onay beklendiğini bildirirse işlemi durdurmaya çalışır; otomatik onay vermez. İlk başarısız denemenin bekleme nedeni ve kredi kullanımı bilinmiyor; tekrar çalıştırmadan önce Manus hesabından kontrol edin.
+
 ## Sonraki yayın sırası
 
 Önce Copilot entegrasyonu ve açıkça etiketlenmiş ham kayıt seçeneği; ardından GitHub Actions'ta elle tetiklenen ve doğrulanan uçtan uca koşu; son olarak günlük zamanlama ve GitHub Pages yayını. Cloudflare Pages özel depo/alan adı veya CDN ihtiyacı doğarsa alternatif olabilir. Canlıya geçiş hesap/izin ayarları gerektirir ve bu depo kopyası bunları kendiliğinden yapılandırmaz.
