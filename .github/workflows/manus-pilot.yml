@@ -1,0 +1,25 @@
+name: Manus API pilot
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: manus-api-pilot
+  cancel-in-progress: false
+
+jobs:
+  pilot:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Run a single synthetic task
+        run: python3 pipeline/manus_pilot.py
+        env:
+          MANUS_API_KEY: ${{ secrets.MANUS_API_KEY }}
