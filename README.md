@@ -13,7 +13,7 @@ Bu proje literatür keşif ve okuma aracıdır; klinik karar desteği veya hasta
 - `content/memo/`: hassas olmayan sınıflandırma/kart kararlarını yeniden kullanmaya yarayan model belleği.
 - `pipeline/.work/`, `pipeline/.cache/`: geçici çalışma ve ağ önbellekleri; depoya eklenmemelidir.
 
-GitHub Pages için `.github/workflows/pages.yml` yayın akışı hazırlanmıştır; varsayılan dala aktarılması ve depo ayarlarında Pages kaynağının **GitHub Actions** seçilmesi gerekir. Henüz canlı yayın veya günlük tarama zamanlaması kurulmuş değildir. Copilot için gerekli `COPILOT_GITHUB_TOKEN` depo sırrının adı tanımlıdır; yetkisinin ve çalışmasının gerçek bir Actions koşusunda doğrulanması gerekir.
+Site GitHub Pages üzerinde yayımlanır. `.github/workflows/daily.yml`, varsayılan dalda etkinleştirildiğinde günlük taramayı ve Pages yayınını başlatır.
 
 ## Yerel kurulum ve kontroller
 
@@ -52,12 +52,14 @@ ClinicalTrials.gov artık ayrı `scan_trials` aşamasıdır. Tüm aşamalar çal
 
 `python pipeline/run.py --stages scan --persistent-scan` kaynak taraması için kalıcı durum kullanır: ilk seferde son yedi gün taranır, sonraki çalıştırmalarda son başarılı taramadan itibaren kayan pencere içindeki eksik günler tamamlanır. Son başarılı PubMed ve Crossref/RSS durumu `content/state/scan.json` içinde tutulur; kaynak hatası durumunda yeni durum kaydedilmez. Dosya çalıştırmalar arasında taşınmalıdır. Bu komut tek başına sayı üretmez veya siteyi yayımlamaz.
 
-`--raw` seçeneği AI aşamalarını atlayarak kayıtları açıkça **sınıflandırılmadı** etiketiyle sayı dosyasına koyar. Kaynak taraması eksikse ham sayı da üretilmez. Bu seçenek henüz Copilot hatasına otomatik bağlanmadı ve tek başına siteyi yayımlamaz.
+`--raw` seçeneği AI aşamalarını atlayarak kayıtları açıkça **sınıflandırılmadı** etiketiyle sayı dosyasına koyar. Kaynak taraması eksikse ham sayı da üretilmez. Kalıcı ham tarama durumunda özet metinleri saklanmaz.
 
-GitHub Agentic Workflows için elle tetiklenen `copilot-connection-check` bağlantı denemesi hazırlandı; gerçek Actions koşusu yapılmadı. Bu deneme modeli kullanır ve Copilot hakkını tüketebilir. Copilot'un mevcut tarama hattına bağlanması ve otomatik ham kayıt geçişi henüz kurulmadı. Mevcut AI destekli tam tarama hâlâ yukarıda anlatılan bir LLM API sağlayıcısı gerektirir.
+Günlük iş akışı Türkiye saatiyle 07.00'de veya elle çalışır; son mevcut sayıdan bugüne kadar eksik sayıları sırayla üretir. Mevcut sayıları değiştirmez. Başarılı tarama durumunu `content/state/` altında saklar, güncellemeleri varsayılan dala kaydeder ve Pages yayınını tetikler. Kaynak hatası, tutarsız durum veya bir başka değişiklikle çakışma halinde yayın yapılmaz; hata GitHub Actions'ta görünür. GitHub Actions zamanlamaları gecikebilir; kesintiden sonraki çalıştırma eksik sayıları tamamlamayı dener. GitHub'da Actions'ın içerik yazma ve iş akışı tetikleme yetkilerine ihtiyacı vardır.
+
+Günlük otomasyon yapay zekâ kullanmaz; arşivdeki eski değerlendirilmiş sayılar korunur. Copilot bağlantısı küçük bir denemede yanıt verdi, ancak istek sınırı ve kullanım maliyeti netleşmeden üretim hattına bağlanmadı.
 
 Dört ScienceDirect RSS akışında kayıt düzeyinde standart tarih bulunmadığı ve yayıncı kullanım koşullarında metin/veri madenciliğiyle ilgili haklarını saklı tuttuğu için bu akışlar otomatik kullanılmaz. Bunun yerine bu dergiler için Crossref'ten yalnız üst veri istenir. Crossref kapsamı RSS ile aynı olmak zorunda değildir; bazı kayıtlar gecikebilir veya eksik kalabilir.
 
 ## Sonraki yayın sırası
 
-Önce Copilot entegrasyonu ve açıkça etiketlenmiş ham kayıt seçeneği; ardından GitHub Actions'ta elle tetiklenen ve doğrulanan uçtan uca koşu; son olarak günlük zamanlama ve GitHub Pages yayını. Cloudflare Pages özel depo/alan adı veya CDN ihtiyacı doğarsa alternatif olabilir. Canlıya geçiş hesap/izin ayarları gerektirir ve bu depo kopyası bunları kendiliğinden yapılandırmaz.
+Yapay zekâ destekli sınıflandırma, maliyet ve güvenilirlik doğrulandıktan sonra ayrıca değerlendirilebilir. Geçmiş tarihler bugünkü kaynak verilerinden oluşturulduğunda o tarihlerde görülen sürümlerle birebir aynı olmayabilir.

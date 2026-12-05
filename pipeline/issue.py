@@ -519,6 +519,7 @@ def write(issue: dict, *, update_index: bool = True) -> str:
             "periodLabel": issue["periodLabel"],
             "direct": direct_n,
             "indirect": indirect_n,
+            "unclassified": len(issue.get("unclassified") or []),
             "scanned": issue["stats"]["scanned"],
             "trials": issue["stats"]["trials"],
         })

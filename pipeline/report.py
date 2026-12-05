@@ -172,6 +172,15 @@ def render(issue: dict) -> str:
     head = [f"# Göğüs Cerrahisi Literatür Taraması — {issue['periodLabel']}", "",
             f"Sayı {issue['date']} · tarama {issue.get('scanStart') or issue['windowStart']} → "
             f"{issue['windowEnd']}", ""]
+    if issue.get("aiStatus") == "unavailable":
+        overview = _overview([
+            "Yapay zekâ değerlendirmesi yapılmadı; kayıtların göğüs cerrahisiyle ilgisi doğrulanmadı.",
+            f"Sınıflandırılmamış kayıt: **{len(issue.get('unclassified') or [])}**",
+            f"Taranan PubMed kaydı: **{stats['scanned']}** · PubMed dışı kayıt: **{stats['external']}**",
+            f"Klinik araştırma: {stats['trials']} (iki haftada bir taranır)",
+        ])
+        return "\n".join(head + overview + _trials(issue.get("trials") or [])
+                         + _sources(issue.get("sources") or {}, [])) + "\n"
     overview = _overview([
         f"Taranan PubMed kaydı: **{stats['scanned']}**",
         f"Doğrudan: **{len(direct)}** (son 24 saatte eklenen {len(fresh)}) · "
