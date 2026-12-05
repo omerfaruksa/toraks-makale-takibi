@@ -89,6 +89,27 @@ def output_result(key: str, task_id: str) -> dict | None:
         params["cursor"] = cursor
 
 
+def waiting_reason(key: str, task_id: str) -> str | None:
+    data = request(key, "task.listMessages", params={"task_id": task_id, "order": "desc", "limit": 100})
+    messages = data.get("messages")
+    if not isinstance(messages, list):
+        raise RuntimeError("Manus mesaj listesi geçersiz")
+    for message in messages:
+        if not isinstance(message, dict) or message.get("type") != "status_update":
+            continue
+        update = message.get("status_update")
+        if not isinstance(update, dict):
+            raise RuntimeError("Manus durum olayı geçersiz")
+        if update.get("agent_status") != "waiting":
+            return None
+        detail = update.get("status_detail")
+        event_type = detail.get("waiting_for_event_type") if isinstance(detail, dict) else None
+        if isinstance(event_type, str) and event_type.isascii() and event_type.isalnum() and len(event_type) <= 80:
+            return event_type
+        return "nedeni bildirilmedi"
+    return None
+
+
 def validate(value: object) -> list[dict]:
     if not isinstance(value, dict) or set(value) != {"records"} or not isinstance(value["records"], list):
         raise RuntimeError("Manus deneme çıktısı geçersiz")
@@ -137,7 +158,11 @@ def run(key: str) -> tuple[list[dict], int | None]:
                         raise RuntimeError("Manus görev kredi bilgisi geçersiz")
                     finished = True
                     return records, credits
-            elif status in ("waiting", "error", "deleted"):
+            elif status == "waiting":
+                reason = waiting_reason(key, task_id)
+                if reason is not None:
+                    raise RuntimeError(f"Manus görevi girdi veya onay bekliyor: {reason}")
+            elif status in ("error", "deleted"):
                 raise RuntimeError(f"Manus görevi tamamlanmadı: {status}")
             elif status not in ("running", "stopped"):
                 raise RuntimeError("Manus görev durumu tanınmadı")
