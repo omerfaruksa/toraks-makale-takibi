@@ -1,5 +1,45 @@
 [
  {
+  "date": "2026-12-05",
+  "cadence": "daily",
+  "periodLabel": "28 Kasım – 5 Aralık 2026",
+  "direct": 114,
+  "indirect": 29,
+  "unclassified": 0,
+  "scanned": 1205,
+  "trials": 18
+ },
+ {
+  "date": "2026-12-04",
+  "cadence": "daily",
+  "periodLabel": "27 Kasım – 4 Aralık 2026",
+  "direct": 114,
+  "indirect": 29,
+  "unclassified": 0,
+  "scanned": 1205,
+  "trials": 18
+ },
+ {
+  "date": "2026-12-03",
+  "cadence": "daily",
+  "periodLabel": "26 Kasım – 3 Aralık 2026",
+  "direct": 140,
+  "indirect": 29,
+  "unclassified": 0,
+  "scanned": 1521,
+  "trials": 18
+ },
+ {
+  "date": "2026-12-02",
+  "cadence": "daily",
+  "periodLabel": "25 Kasım – 2 Aralık 2026",
+  "direct": 129,
+  "indirect": 20,
+  "unclassified": 0,
+  "scanned": 1419,
+  "trials": 18
+ },
+ {
   "date": "2026-12-01",
   "cadence": "daily",
   "periodLabel": "24 Kasım – 1 Aralık 2026",

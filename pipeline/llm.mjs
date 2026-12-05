@@ -13,7 +13,7 @@
  */
 import { readFile, writeFile } from 'node:fs/promises'
 
-// Sağlayıcı (Manus geçidi, OpenAI, Gemini, OpenAI uyumlu sunucu) provider.mjs içinde seçilir.
+// Sağlayıcı (OpenAI, Gemini veya OpenAI uyumlu sunucu) provider.mjs içinde seçilir.
 import { LlmClient, messageText, mapLimit } from './provider.mjs'
 
 const [, , MODE, IN, OUT, MODEL_ARG] = process.argv

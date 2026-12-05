@@ -7,6 +7,7 @@ korumaya devam eder.
 """
 from __future__ import annotations
 
+from calendar import monthrange
 from datetime import date, timedelta
 
 
@@ -24,6 +25,16 @@ def norm_date(value: str) -> str:
         return value + "-01-01"
     if len(value) == 7:
         return value + "-01"
+    return value
+
+
+def latest_possible_date(value: str) -> str:
+    value = (value or "").strip()
+    if len(value) == 4 and value.isdigit():
+        return value + "-12-31"
+    if len(value) == 7:
+        first = date.fromisoformat(value + "-01")
+        return f"{value}-{monthrange(first.year, first.month)[1]:02d}"
     return value
 
 
@@ -47,7 +58,7 @@ def merge(old: list[dict], new: list[dict], key: str, date_of, keep_start: str,
     floor = shift(keep_start, -buffer_days) if buffer_days else keep_start
     kept = []
     for item in merged.values():
-        stamp = norm_date(date_of(item))
+        stamp = latest_possible_date(date_of(item))
         if not stamp or stamp >= floor:
             kept.append(item)
     return kept

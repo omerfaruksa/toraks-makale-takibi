@@ -14,12 +14,12 @@ WORKER = PIPELINE / "llm.mjs"
 
 
 def node_binary() -> str:
-    """Manus ortamında manus-node, başka yerde düz node (Node 18+)."""
+    """Manus ortamında manus-node, anahtarlı sağlayıcılarda düz node (Node 18+)."""
     explicit = os.environ.get("LLM_NODE")
     if explicit:
         return explicit
     provider = os.environ.get("LLM_PROVIDER", "").strip().lower()
-    if provider in ("openai", "gemini", "custom"):
+    if provider in ("openai", "gemini", "anthropic", "custom"):
         return shutil.which("node") or "node"
     return shutil.which("manus-node") or shutil.which("node") or "node"
 

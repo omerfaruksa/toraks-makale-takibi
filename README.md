@@ -1,118 +1,67 @@
 # Göğüs Cerrahisi Literatür Takibi
 
-Göğüs cerrahisi literatürünün günlük takibi için okuma odaklı, sade bir yayın sitesi. Her gün yeni bir "sayı" eklenir; sayı, tarama protokolünün çıktısını okunabilir bir düzene çevirir.
+Göğüs cerrahisi makalelerini günlük izlemek, seçili dergileri ISSN envanteriyle taramak ve doğrudan ilgili çalışmaları Türkçe çalışma kartları halinde sunmak için statik bir site ve veri hattı. ClinicalTrials.gov takibi iki haftalık ayrı bir güncelleme olarak planlanmıştır.
 
-Yayın adresleri: `https://toraks.manus.space/` (Manus, günlük otomatik) ve `https://omerfaruksa.github.io/toraks-site-live/` (GitHub Pages, elle eşitlenen kopya). İki taraf ayrı yürür; GitHub'a göndermek için `bash tools/github-yayin.sh`. Ayrıntı `docs/yayin.md`.
+Bu proje literatür keşif ve okuma aracıdır; klinik karar desteği veya hasta takibi değildir. Hasta verisi toplamaz, makalelerin telifli tam metnini yeniden yayımlamaz. Güncel kapsam, doğruluk ilkeleri ve uygulama yol haritası için [PROJE-PLANI.md](./PROJE-PLANI.md) tek başvuru kaynağıdır.
 
-## Sayfa yapısı
+## Mevcut içerik
 
-Sayfa tek akış: bölüm başlığı yok, kayıt türü kart üstünde etiket olarak duruyor.
+- `src/`: React, TypeScript ve Vite ile hazırlanmış arayüz; makale akışı, arama, filtreler ve sayı arşivi.
+- `pipeline/`: PubMed, ClinicalTrials.gov ve desteklenen RSS/Crossref kaynakları için Python/Node tarama ve üretim hattı.
+- `pipeline/dergi_listesi.csv`: izlenen dergilerin makinece okunabilir envanteri.
+- `content/issues/`, `content/reports/`: örnek sayı ve rapor arşivi.
+- `content/memo/`: hassas olmayan sınıflandırma/kart kararlarını yeniden kullanmaya yarayan model belleği.
+- `pipeline/.work/`, `pipeline/.cache/`: geçici çalışma ve ağ önbellekleri; depoya eklenmemelidir.
 
-- Üstte yalnız başlık ve tarih seçici; istatistik şeridi ve giriş metni yok.
-- Altında tarih yeniden eskiye sıralı kayıtlar. Aynı gün içinde tür sırası: doğrudan, olgu, video, yorum, klinik araştırma, dolaylı, liste dışı, kardiyak, erişilemedi.
-- Varsayılan görünüm son 24 saat. PubMed giriş tarihi bir gün geciktiği için sayı tarihinde çoğu gün kayıt olmuyor; son 24 saat, dünün girişlerini bugünün partisi sayar.
-- Klinik araştırmalar on beş günde bir tarandığı için tarih süzgecinden muaf tutulur; kayıt tarihleri son 24 saate düşmediğinden aksi hâlde akışta hiç görünmezlerdi.
-- Sayfalama 20 kayıt; süzgeç daralınca sayfa numarası kendiliğinden sınırlanır.
+GitHub Pages yayını kullanıcı isteğiyle kapatılmıştır. `.github/workflows/daily.yml` günlük ham kaynak taramasını sürdürür; siteyi yayımlamaz.
 
-Kart kapalıyken tarih, tür ve tasarım etiketi, "Türkiye'den" ve "Açık tam metin" işaretleri, Türkçe başlık, varsa özgün başlık, dergi, yazar, konu etiketleri, "Detayı gör" ve "Makaleye git" görünür. Tıklanınca özet paragrafı ve ikonlu satırlar açılır: tasarım, örneklem, karşılaştırma, sonlanım, ana sonuç, takip, veri dönemi. Klinik araştırmada faz, durum, hedef kayıt, birincil sonlanım ve sponsor; liste dışı kayıtta ilgi sınıfı ve kaynak. Aynı anda tek kart açık kalır. Detayı olmayan kayıtta başlık düğme değildir, `belirtilmemiş` dönen alan karta hiç yazılmaz.
+## Yerel kurulum ve kontroller
 
-Olgu, vaka bildirimi ve videolar akışın içinde; Türkçe başlık ve iki cümlelik tanıtım `pipeline/briefs.py` tarafından üretilir. Editöryal, yorum ve mektuplar "Yorum" etiketiyle ayrılır. Göğüs cerrahisi dışı olgu bildirimleri ve hayvan hastası olgular konu dışına atılır.
+Gerekenler: Node.js 22, pnpm 10, Python 3.12. Bağımlılık kurulumu ve derleme:
 
-Filtreler "Filtreler" düğmesinin arkasında: tarih (son 24 saat, son 7 gün, tümü, özel aralık), tür (dokuz tür, sayılarıyla), konu (on üç alan etiketi), Türkiye'den ve açık tam metin onay kutuları, sıfırlama. Konu dışı türü varsayılan olarak kapalı.
-
-Arama, Türkçe ve İngilizce başlıkların karışık olduğu metinde harf eşleşmesini kaçırmamak için katlanmış metin üzerinde çalışır: büyük/küçük harf, Türkçe I/ı/İ/i ayrımı ve aksanlar eşitlenir; "gogus" araması "Göğüs" kaydını bulur. Sorgu boşlukla terimlere bölünür, tüm terimlerin geçmesi gerekir; tırnak içindeki ifade tek terim sayılır. Kart metni sayı yüklenirken bir kez katlanır (`composeSearchText`), sorgu da aynı katlamadan geçer; böylece tuş başına yeniden katlama yapılmaz. Arama başlık, özgün başlık, yazar, dergi, etiket, özet ve not alanlarını kapsar; girdi `useDeferredValue` ile ertelenir. Birim testleri: `pnpm test:search`.
-
-## Okuma araçları
-
-Site tek kullanıcılı bir okuma aracı; sunucu, oturum veya hesap yok.
-
-- **Tema.** Düğme üç durumu dolaşır: sistem, koyu, açık. Tercih yoksa sistem teması izlenir ve işletim sistemi teması değişince sayfa kendiliğinden uyar (`src/prefs.ts`).
-- **Klavye.** `/` arama alanına odaklanır, `Esc` filtreleri temizler.
-- **Bağlantı kopyalama.** Kart altındaki "Bağlantı" düğmesi makale adresini panoya kopyalar.
-- **Erişilebilirlik.** "Kayıtlara geç" bağlantısı, `lang="tr"`, kart başlığında `aria-expanded` ve `aria-controls`, `dl` tabanlı detay yapısı, 44 px üstü dokunma hedefleri. Ayrıntılar `docs/arayuz.md`.
-- **Bülten.** `src/site.ts` içindeki `subscribeEmail` doldurulduğunda altbilgide "E-posta ile abone ol" düğmesi görünür. Otomatik liste ve toplu gönderim için bir bülten hizmeti gerekir (`docs/yayin.md`).
-
-## Teknoloji
-
-Vite + React + TypeScript ile yazılmış statik bir site. Sunucu, veritabanı veya oturum yönetimi yok; içerik JSON dosyalarında durur ve derleme sırasında sayfaya gömülür. Sayı dosyaları tembel yüklenir, bu yüzden arşiv büyüdükçe ana paket ağırlaşmaz.
-
-```
-content/
-  index.json            # sayı dizini (tarih, dönem, sayılar)
-  issues/YYYY-MM-DD.json # sayı içeriği
-src/
-  App.tsx               # sayfa düzeni: başlık, genel bakış, akış, alt bilgi
-  entries.ts            # sayıyı tek akışa indirger (tür etiketi, satırlar, arama metni)
-  data.ts               # sayı dizini ve tembel yükleme
-  types.ts              # veri şeması
-  prefs.ts              # tema tercihi (localStorage)
-  site.ts               # bülten adresi (boşsa düğme gizli)
-  components/           # üst çubuk, akış, kart, en üste git
-  styles.css            # tipografi ve duyarlı yerleşim
-pipeline/               # günlük tarama ve sayı üretimi
+```powershell
+pnpm install --frozen-lockfile
+$env:VITE_SITE_URL = "http://localhost:3000"
+pnpm check
+pnpm dev
 ```
 
-## Sayı verisi
+Site yerel geliştirme sunucusunda `http://localhost:3000` adresinde açılır. `pnpm check`, TypeScript denetimini, arama testlerini, Python birim testlerini ve üretim derlemesini çalıştırır. Python tarama kodu yalnızca standart kütüphaneyi kullanır; Node tarafında LLM çağrısı için `node` çalıştırılabilir olmalıdır.
 
-`content/issues/YYYY-MM-DD.json` tek bir sayıyı tanımlar. Başlıca alanlar:
+## Tarama hattı
 
-| Alan | İçerik |
-| --- | --- |
-| `date`, `cadence`, `windowStart`, `windowEnd`, `periodLabel` | Sayı tarihi, kadans (daily) ve tarama dönemi |
-| `stats` | Taranan kayıt, Doğrudan, Dolaylı, Konu dışı, klinik araştırma, dergi sayıları |
-| `journals` | Dergi bazında kayıt sayıları (grup harfiyle) |
-| `direct` | Çalışma kartları (başlık, künye, etiketler, özet, tasarım, örneklem, karşılaştırma, sonlanımlar, ana sonuç, takip, veri dönemi, yazarlar, kurumlar, Türkiye işareti, kapsam, branşlar, uluslararası bayrağı) |
-| `trials` | NCT kayıtları |
-| `indirect` | Dolaylı makaleler (tek cümlelik sonuç) |
-| `trials[].date` | Kayıt veya sonuç bildirim tarihi; akış sıralaması bu alanı kullanır |
-| `videoCase` | Olgu, video ve yorumlar: `titleTr`, `summary`, `designLabel`, `kind` alanlarıyla |
-| `offTopic`, `cardiac`, `unavailable` | Başlık düzeyinde listelenen kayıtlar |
-| `external` | PubMed dışı kaynaklardan gelen kayıtlar (Türkçe ve orijinal başlık, dergi, tarih, DOI, yazarlar, kurumlar, ilgi sınıfı) |
-| `indirect[].entryDate` | Dolaylı kaydın PubMed'e giriş tarihi ([edat]); liste bu alana göre sıralanır |
-| `coverage` | 58 dergi için kapsama tablosu: bu sayı, son 30 gün, son giriş tarihi, kaynak, durum |
-| `sources` | Taranan, erişilemeyen kaynaklar ve kayıt bulunmayan dergiler |
+PubMed için isteğe bağlı NCBI API anahtarı `NCBI_API_KEY` ortam değişkeninden okunur. GitHub Actions kurulduğunda bu anahtar aynı adlı depo sırrı olarak tanımlanmalı ve yalnızca tarama adımına aktarılmalıdır. Anahtar yoksa tarama anahtarsız devam eder; her iki durumda mevcut istek hızı ihtiyatlı biçimde sınırlıdır. Anahtarları kaynak koda, `VITE_*` değişkenlerine veya sohbet mesajlarına koymayın.
 
-Yeni bir sayı eklemek için dosyayı `content/issues/` altına koyup `content/index.json` dizinine bir satır eklemek yeterlidir; site bir sonraki derlemede sayıyı listeler.
+Yapay zekâ destekli tam tarama bir LLM sağlayıcısına ait API anahtarı ve harici kaynaklara ağ erişimi gerektirir; ilk çalıştırma ücret/kota doğurabilir.
 
-## Haftalık üretim
+Desteklenen LLM sağlayıcıları `openai`, `gemini`, `anthropic` ve OpenAI uyumlu `custom` uç noktalarıdır. Claude için `LLM_PROVIDER=anthropic`, `ANTHROPIC_API_KEY` ve Claude ile uyumlu `MODEL_FAST` ve `MODEL_DEEP` değerleri gerekir. Bu sağlayıcı desteği günlük otomasyona veya Copilot yedeğine henüz bağlı değildir. Örnek PowerShell ayarı:
 
-```bash
-bash pipeline/run_daily.sh                  # günlük sayı: son 24 saat taranır, 7 günlük kayan pencereye eklenir
-bash pipeline/run_daily.sh --scan-window 7  # pencereyi baştan kur (tarama 7 gün)
-bash pipeline/run_daily.sh --date 2026-11-28
-python3 pipeline/run.py --stages issue --report   # yalnızca montaj + rapor
-pnpm check                                  # tip denetimi + testler + derleme
-pnpm pipeline:daily                         # run_daily.sh kısayolu
+```powershell
+$env:LLM_PROVIDER = "openai"
+$env:OPENAI_API_KEY = "<anahtarınızı güvenli biçimde girin>"
+$env:MODEL_FAST = "<sağlayıcınızda mevcut hızlı model>"
+$env:MODEL_DEEP = "<sağlayıcınızda mevcut güçlü model>"
+python pipeline/run.py
 ```
 
-Hat tek giriş noktasından (`pipeline/run.py`) çalışır: PubMed dergi taraması (tüm ISSN'ler + `[edat]`), konu sorgusu, iki geçişli sınıflandırma, çalışma kartı üretimi ve sayı denetimi, ClinicalTrials.gov, Crossref/RSS ile PubMed dışı kaynaklar, tek geçişte atomik sayı montajı ve aynı veriden üretilen haftalık Markdown raporu (`content/reports/`). Ayrıntı, darboğaz tablosu ve doğrulama notları için `docs/mimari.md`.
+Model adları sağlayıcıya göre değiştiğinden örnek değerler sabitlenmemiştir; kullanılabilir modelleri ve fiyatı sağlayıcıdan doğrulayın. Alternatif olarak `GEMINI_API_KEY` veya `LLM_BASE_URL`/`LLM_API_KEY` kullanabilirsiniz. Üretim sayılarını oluşturan komutlar ve kapsam sınırlamaları için `PROJE-PLANI.md`'ye bakın.
 
-Dergi listesi `pipeline/dergi_listesi.csv` dosyasındadır; tarama bu listenin tek doğru kaynağı olduğunu varsayar.
+## Otomasyon hazırlığının durumu
 
-Koşu çıktısı `pipeline/.work/run.log` dosyasına da yazılır (2 MB üstünde son 2000 satır tutulur). Model belleği (`cls_memo.json`, `cards_memo.json`) koşu sonunda `content/memo/` altına kopyalanır; `.work` silinirse bir sonraki koşu belleği oradan geri yükler ve kayıtlar yeniden sınıflandırılmaz. Sayı montajı, listelerin kayıt kümesini birebir böldüğünü `check_lists` ile doğrular; tutarsızlık varsa koşu günlüğe uyarı yazar.
+ClinicalTrials.gov artık ayrı `scan_trials` aşamasıdır. Tüm aşamalar çalıştırıldığında son başarılı taramadan 14 gün geçmişse tekrar taranır; yeni ve sonuç bildirilmiş çalışmaların yanında güncellenen kayıtlar da aranır. Uzun kesintilerde son başarılı taramadan itibaren yeniden tarama yapılır. Son durum `content/state/trials.json` dosyasında korunur. Yalnız klinik araştırma taraması `python pipeline/run.py --stages scan_trials` ile elle çalıştırılabilir. Bu durum dosyası sonraki çalıştırmalara taşınmalıdır.
 
-## Dokümanlar
+`python pipeline/run.py --stages scan --persistent-scan` kaynak taraması için kalıcı durum kullanır: ilk seferde son yedi gün taranır, sonraki çalıştırmalarda son başarılı taramadan itibaren kayan pencere içindeki eksik günler tamamlanır. Son başarılı PubMed ve Crossref/RSS durumu `content/state/scan.json` içinde tutulur; kaynak hatası durumunda yeni durum kaydedilmez. Dosya çalıştırmalar arasında taşınmalıdır. Bu komut tek başına sayı üretmez veya siteyi yayımlamaz.
 
-| Dosya | İçerik |
-| --- | --- |
-| `README.md` | Sayfa yapısı, veri şeması, komutlar, içerik ilkeleri |
-| `docs/mimari.md` | Hat akışı, modül sorumlulukları, memo kuralı, darboğaz tablosu, sınırlılıklar |
-| `docs/zamanlanmis-gorevler.md` | Günlük 12:00 görevinin metni ve cumartesi haftalık rapor dalı |
-| `docs/arayuz.md` | Arayüz kararları: tek akış, kart katmanları, süzgeçler, mobil ve erişilebilirlik ölçümleri |
-| `docs/kaynak-kapsama.md` | Erişilemeyen dergiler için RSS, TR Dizin, DergiPark ve Crossref ölçümleri |
-| `docs/llm-saglayici.md` | OpenAI, Gemini veya OpenAI uyumlu sunucuyla hattı çalıştırma; değişkenler, hata davranışı |
-| `docs/yayin.md` | GitHub Pages, Cloudflare Pages, Vercel karşılaştırması; kurulum ve günlük güncelleme akışı |
-| `docs/yol-haritasi.md` | Kısa, orta ve uzun vadeli işler; her madde için doğrulama ölçütü ve riskler |
-| `tools/paket.sh` | Sürüm zip'i üretir, dosya sayısı, boyut ve sha256 yazar |
+`--raw` seçeneği AI aşamalarını atlayarak kayıtları açıkça **sınıflandırılmadı** etiketiyle sayı dosyasına koyar. Kaynak taraması eksikse ham sayı da üretilmez. Kalıcı ham tarama durumunda özet metinleri saklanmaz.
 
-## Geliştirme
+Günlük iş akışı Türkiye saatiyle 07.00'de veya elle çalışır; son mevcut sayıdan bugüne kadar eksik sayıları sırayla üretir. Mevcut sayıları değiştirmez. Başarılı tarama durumunu `content/state/` altında saklar ve güncellemeleri varsayılan dala kaydeder; Pages yayınını tetiklemez. Kaynak hatası, tutarsız durum veya başka bir değişiklikle çakışma halinde güncelleme yapılmaz; hata GitHub Actions'ta görünür. GitHub Actions zamanlamaları gecikebilir; kesintiden sonraki çalıştırma eksik sayıları tamamlamayı dener.
 
-```bash
-pnpm install
-pnpm dev      # http://localhost:3000
-pnpm build    # dist/ altına statik çıktı
-```
+Günlük otomasyon yapay zekâ kullanmaz. `pipeline/copilot_titles.py` Copilot ile başlık çevirisi ve sınıflandırma için hazırlanan deneysel bir çalışmadır; toplu canlı denemesi tamamlanmadığı için iş akışına bağlı değildir. Eksik değerlendirmeler sınıflandırılmamış olarak korunur.
 
-## İçerik ilkeleri
+Copilot kullanımı, `COPILOT_GITHUB_TOKEN` sırrına bağlı hesabın kullanım hakkını tüketir. Etkinleştirmeden önce toplu deneme ve harcama sınırının doğrulanması gerekir.
 
-Kartlar yalnızca erişilen metne (özet veya açık erişimli tam metin) dayanır; sayılar kaynaktan aynen aktarılır, yuvarlanmaz. Kaynakta bulunmayan alan "belirtilmemiş" olarak bırakılır. Klinik öneri verilmez, hasta verisi işlenmez.
+Dört ScienceDirect RSS akışında kayıt düzeyinde standart tarih bulunmadığı ve yayıncı kullanım koşullarında metin/veri madenciliğiyle ilgili haklarını saklı tuttuğu için bu akışlar otomatik kullanılmaz. Bunun yerine bu dergiler için Crossref'ten yalnız üst veri istenir. Crossref kapsamı RSS ile aynı olmak zorunda değildir; bazı kayıtlar gecikebilir veya eksik kalabilir.
+
+## Sonraki yayın sırası
+
+Yapay zekâ destekli sınıflandırma, maliyet ve güvenilirlik doğrulandıktan sonra ayrıca değerlendirilebilir. Geçmiş tarihler bugünkü kaynak verilerinden oluşturulduğunda o tarihlerde görülen sürümlerle birebir aynı olmayabilir.

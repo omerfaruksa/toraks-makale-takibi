@@ -127,7 +127,7 @@ def _parse_articles(root: ET.Element) -> list[dict]:
     return records
 
 
-def pubmed(start: str, end: str, keep_start: str = "") -> dict:
+def pubmed(start: str, end: str, keep_start: str = "", *, merge_previous: bool = True) -> dict:
     """Dergi ISSN taraması + liste dışı konu sorgusu; kayıtlar tekilleştirilir.
 
     Günlük kadansta `start` son 24 saati gösterir, `keep_start` ise sayının
@@ -158,7 +158,12 @@ def pubmed(start: str, end: str, keep_start: str = "") -> dict:
 
     def fetch_chunk(chunk):
         root = net.efetch(chunk)
-        return _parse_articles(root) if root is not None else []
+        parsed = _parse_articles(root) if root is not None else []
+        missing = set(chunk) - {record["pmid"] for record in parsed}
+        if missing:
+            raise RuntimeError(f"PubMed {len(missing)} kayıt için ayrıntı döndürmedi "
+                               f"(ör. {', '.join(sorted(missing)[:5])})")
+        return parsed
 
     records = []
     for part in net.pmap(fetch_chunk, list(net.chunks(all_ids, 150))):
@@ -168,11 +173,10 @@ def pubmed(start: str, end: str, keep_start: str = "") -> dict:
         rec["list_journal"] = owner.get(rec["pmid"], "")
 
     previous = []
-    if keep_start and (WORK / "pubmed.json").exists():
-        try:
-            previous = json.loads((WORK / "pubmed.json").read_text(encoding="utf-8")).get("records", [])
-        except (ValueError, OSError):
-            previous = []
+    if keep_start and merge_previous and (WORK / "pubmed.json").exists():
+        previous = json.loads((WORK / "pubmed.json").read_text(encoding="utf-8"))["records"]
+        if not isinstance(previous, list):
+            raise ValueError("PubMed önceki kayıtları geçersiz")
     records = rolling.merge(previous, records, "pmid",
                             lambda r: r.get("entry_date") or r.get("pubdate") or "",
                             keep_start, buffer_days=1)
@@ -187,9 +191,20 @@ def trials(start: str, end: str, keep_start: str = "") -> list[dict]:
     def query(advanced: str, trigger: str):
         params = {"query.term": TRIAL_TERMS, "filter.advanced": advanced,
                   "pageSize": "200", "fields": TRIAL_FIELDS}
-        data = json.loads(net.get("https://clinicaltrials.gov/api/v2/studies", params))
+        studies = []
+        seen_tokens = set()
+        while True:
+            data = json.loads(net.get("https://clinicaltrials.gov/api/v2/studies", params))
+            studies.extend(data.get("studies", []))
+            token = data.get("nextPageToken")
+            if not token:
+                break
+            if token in seen_tokens:
+                raise RuntimeError("ClinicalTrials.gov aynı sayfa işaretini tekrar döndürdü")
+            seen_tokens.add(token)
+            params["pageToken"] = token
         out = []
-        for study in data.get("studies", []):
+        for study in studies:
             p = study.get("protocolSection", {})
             ident = p.get("identificationModule", {})
             status = p.get("statusModule", {})
@@ -207,6 +222,7 @@ def trials(start: str, end: str, keep_start: str = "") -> list[dict]:
                 "status": status.get("overallStatus", ""),
                 "firstPost": (status.get("studyFirstPostDateStruct") or {}).get("date", ""),
                 "resultsPost": (status.get("resultsFirstPostDateStruct") or {}).get("date", ""),
+                "lastUpdatePost": (status.get("lastUpdatePostDateStruct") or {}).get("date", ""),
                 "enrollment": str((design.get("enrollmentInfo") or {}).get("count", "") or ""),
                 "primary": outcomes[0].get("measure", "") if outcomes else "",
                 "sponsor": (p.get("sponsorCollaboratorsModule", {}).get("leadSponsor") or {}).get("name", ""),
@@ -220,17 +236,18 @@ def trials(start: str, end: str, keep_start: str = "") -> list[dict]:
     for batch in net.pmap(lambda args: query(*args), [
         (f"AREA[StudyFirstPostDate]RANGE[{start},{end}]", "new"),
         (f"AREA[ResultsFirstPostDate]RANGE[{start},{end}]", "results"),
+        (f"AREA[LastUpdatePostDate]RANGE[{start},{end}]", "updated"),
     ]):
         for item in batch:
             merged.setdefault(item["nct"], item)
     previous = []
     if keep_start and (WORK / "trials_raw.json").exists():
-        try:
-            previous = json.loads((WORK / "trials_raw.json").read_text(encoding="utf-8"))
-        except (ValueError, OSError):
-            previous = []
+        previous = json.loads((WORK / "trials_raw.json").read_text(encoding="utf-8"))
+        if not isinstance(previous, list):
+            raise ValueError("ClinicalTrials önceki kayıtları geçersiz")
     result = rolling.merge(previous, list(merged.values()), "nct",
-                           lambda t: max(t.get("firstPost") or "", t.get("resultsPost") or ""),
+                           lambda t: max(t.get("firstPost") or "", t.get("resultsPost") or "",
+                                         t.get("lastUpdatePost") or ""),
                            keep_start, buffer_days=1)
     (WORK / "trials_raw.json").write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
     return result
@@ -248,17 +265,30 @@ def _crossref(row: dict, start: str, end: str) -> list[dict]:
     if not issn:
         return []
     out, seen = [], set()
-    for basis, filt in (
-        ("online yayın", f"from-online-pub-date:{start},until-online-pub-date:{end}"),
-        ("basılı yayın", f"from-print-pub-date:{start},until-print-pub-date:{end}"),
+    for basis, date_field, filt in (
+        ("online yayın", "published-online", f"from-online-pub-date:{start},until-online-pub-date:{end}"),
+        ("basılı yayın", "published-print", f"from-print-pub-date:{start},until-print-pub-date:{end}"),
     ):
-        params = {"filter": filt, "rows": 100,
-                  "select": "DOI,title,author,container-title,abstract,created,published,type,URL"}
-        try:
+        fields = "DOI,title,author,container-title,created,published,published-online,published-print,type,URL"
+        if row.get("metadata_only") != "true":
+            fields += ",abstract"
+        params = {"filter": filt, "rows": 100, "select": fields, "offset": 0}
+        items = []
+        total = None
+        while total is None or len(items) < total:
             data = json.loads(net.get(f"https://api.crossref.org/journals/{issn}/works", params, ttl=24 * 3600))
-        except Exception:
-            continue
-        for item in data["message"]["items"]:
+            message = data["message"]
+            if total is None:
+                total = message["total-results"]
+            elif total != message["total-results"]:
+                raise RuntimeError("Crossref sonuç sayısı sayfalar arasında değişti")
+            page = message["items"]
+            if (not page and len(items) < total) or len(items) + len(page) > total:
+                raise RuntimeError(f"Crossref sonuçları eksik veya tutarsız: {total} kayıttan "
+                                   f"{len(items)} kayıt alındı")
+            items.extend(page)
+            params["offset"] = len(items)
+        for item in items:
             doi = (item.get("DOI") or "").lower()
             title = rules.clean((item.get("title") or [""])[0])
             if not doi or doi in seen or not title:
@@ -274,11 +304,12 @@ def _crossref(row: dict, start: str, end: str) -> list[dict]:
                         affs.append(affil.clean(aff["name"]))
             uniq = list(dict.fromkeys(a for a in affs if a))
             turkey, evidence = affil.is_turkey(uniq)
-            parts = ((item.get("published") or {}).get("date-parts") or [[None]])[0]
+            parts = ((item.get(date_field) or item.get("published") or {}).get("date-parts") or [[None]])[0]
             out.append({
                 "id": "doi:" + doi, "source": "crossref", "dateBasis": basis,
                 "journal": row["journal"], "title": title,
-                "abstract": rules.clean(item.get("abstract") or "")[:2600],
+                "abstract": "" if row.get("metadata_only") == "true"
+                else rules.clean(item.get("abstract") or "")[:2600],
                 "doi": item.get("DOI"), "url": f"https://doi.org/{item.get('DOI')}",
                 "date": "-".join(f"{p:02d}" if i else str(p) for i, p in enumerate(parts) if p),
                 "authors": affil.display_authors(names),
@@ -302,15 +333,16 @@ def _rss(row: dict, start: str, end: str) -> list[dict]:
         doi = doi_match.group(0).rstrip(".,;)") if doi_match else ""
         raw_date = rules.clean(item.findtext("pubDate") or "")
         try:
-            if not (date.fromisoformat(start) <= parsedate_to_datetime(raw_date).date()
+            entry_date = parsedate_to_datetime(raw_date).date()
+            if not (date.fromisoformat(start) <= entry_date
                     <= date.fromisoformat(end)):
                 continue
-        except Exception:
-            continue
+        except (TypeError, ValueError, OverflowError) as exc:
+            raise ValueError(f"RSS kaydının tarihi okunamadı: {row['journal']}") from exc
         out.append({
             "id": "rss:" + (doi or link or title)[:120], "source": "rss", "dateBasis": "RSS",
             "journal": row["journal"], "title": title, "abstract": desc[:1200], "doi": doi,
-            "url": link, "date": raw_date,
+            "url": link, "date": entry_date.isoformat(),
             "authors": rules.clean(item.findtext("{http://purl.org/dc/elements/1.1/}creator") or "")
             or "belirtilmemiş",
             "institutions": [], "turkey": False, "turkeyEvidence": "",
@@ -319,7 +351,7 @@ def _rss(row: dict, start: str, end: str) -> list[dict]:
     return out
 
 
-def external(start: str, end: str, keep_start: str = "") -> dict:
+def external(start: str, end: str, keep_start: str = "", *, merge_previous: bool = True) -> dict:
     rows = [r for r in journals.source_map().values() if r.get("source") in ("crossref", "rss")]
 
     def one(row):
@@ -342,11 +374,10 @@ def external(start: str, end: str, keep_start: str = "") -> dict:
         seen.add(key)
         unique.append(rec)
     previous = []
-    if keep_start and (WORK / "external.json").exists():
-        try:
-            previous = json.loads((WORK / "external.json").read_text(encoding="utf-8")).get("records", [])
-        except (ValueError, OSError):
-            previous = []
+    if keep_start and merge_previous and (WORK / "external.json").exists():
+        previous = json.loads((WORK / "external.json").read_text(encoding="utf-8"))["records"]
+        if not isinstance(previous, list):
+            raise ValueError("PubMed dışı önceki kayıtlar geçersiz")
     unique = rolling.merge(previous, unique, "id", lambda r: r.get("date") or "",
                            keep_start, buffer_days=1)
     payload = {"window": [keep_start or start, end], "scanWindow": [start, end],

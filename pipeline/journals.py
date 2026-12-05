@@ -88,4 +88,5 @@ def listed_names() -> set[str]:
 
 def nonpubmed_names() -> list[str]:
     return [row["journal"] for row in rows()
-            if not (row.get("issn_print") or row.get("issn_electronic"))]
+            if row.get("pubmed") == "no"
+            and source_map().get(row["journal"], {}).get("source") not in ("crossref", "rss")]

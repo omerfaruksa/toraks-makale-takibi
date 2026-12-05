@@ -1,9 +1,9 @@
-journal,issn,source,feed_url,note
+journal,issn,source,feed_url,note,metadata_only
 Journal of Thoracic Disease,2072-1439,crossref,,PubMed'de var; Crossref DOI kaydı güncel
 Türk Göğüs Kalp Damar Cerrahisi Dergisi,1301-5680,crossref,,PubMed'de var (MEDLINE dışı); Crossref güncel
 Tüberküloz ve Toraks,0494-1373,crossref,,PubMed'de var; Crossref güncel
 Indian Journal of Thoracic and Cardiovascular Surgery,0970-9134,crossref,,PubMed'de var; Crossref güncel
-Polish Journal of Cardio-Thoracic Surgery,1731-5530,crossref,,PubMed'de var; Crossref seyrek
+Polish Journal of Cardio-Thoracic Surgery (Kardiochirurgia i Torakochirurgia Polska),1731-5530,crossref,,PubMed'de var; Crossref seyrek
 Thoracic Cancer,1759-7714,crossref,,PubMed'de var; Crossref güncel
 Annals of Thoracic Medicine,1817-1737,crossref,,PubMed'de var; Crossref güncel
 Journal of Cardiovascular and Thoracic Research,2008-5117,crossref,,PubMed'de var; Crossref güncel
@@ -13,10 +13,10 @@ Cerrahpaşa Medical Journal,2687-1904,crossref,,PubMed'de indeksli değil
 Video-Assisted Thoracic Surgery,2519-0792,crossref,,PubMed'de 4 kayıt
 Shanghai Chest,2521-3768,crossref,,PubMed'de 8 kayıt
 Journal of Visualized Surgery,2221-2965,crossref,,PubMed'de var; güncel akış yavaş
-Seminars in Thoracic and Cardiovascular Surgery,1043-0679,rss,https://rss.sciencedirect.com/publication/science/10430679,Elsevier RSS; PubMed'de seyrek
-JTCVS Open,2666-2736,rss,https://rss.sciencedirect.com/publication/science/26662736,Elsevier RSS
-JTCVS Techniques,2666-2507,rss,https://rss.sciencedirect.com/publication/science/26662507,Elsevier RSS
-Operative Techniques in Thoracic and Cardiovascular Surgery,1522-2942,rss,https://rss.sciencedirect.com/publication/science/15222942,Elsevier RSS; PubMed'de 7 kayıt
-İzmir Göğüs Hastanesi Dergisi,1300-4115,none,,DergiPark arşivi; 2025 sonrası yeni sayı yayımlanmıyor
+Seminars in Thoracic and Cardiovascular Surgery,1043-0679,crossref,,Crossref üst verisi; RSS kullanım koşulları ve tarih sınırlaması nedeniyle kullanılmaz,true
+JTCVS Open,2666-2736,crossref,,Crossref üst verisi; RSS kullanım koşulları ve tarih sınırlaması nedeniyle kullanılmaz,true
+JTCVS Techniques,2666-2507,crossref,,Crossref üst verisi; RSS kullanım koşulları ve tarih sınırlaması nedeniyle kullanılmaz,true
+Operative Techniques in Thoracic and Cardiovascular Surgery,1522-2942,crossref,,Crossref üst verisi; RSS kullanım koşulları ve tarih sınırlaması nedeniyle kullanılmaz,true
+İzmir Göğüs Hastanesi Dergisi,1300-4115,none,,Dergi sitesi izlenmeli; otomatik kaynak henüz yok
 Respiratory Case Reports,2147-2475,none,,respircase.com; makine okunur akış yok
-Güncel Göğüs Hastalıkları,2147-5776,none,,Makale serisi; düzenli sayı akışı yok
+Güncel Göğüs Hastalıkları Dergisi,2147-5776,none,,Makale serisi; düzenli sayı akışı yok

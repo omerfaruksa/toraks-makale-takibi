@@ -135,7 +135,8 @@ export default function Flow({ entries, issueDate, windowStart }: Props) {
       if (videoOnly && !entry.video) return false
       // Klinik araştırmalar iki haftada bir taranıyor: kayıt tarihleri son 24 saate düşmediği
       // için tarih süzgeci onlara uygulanmaz, aksi hâlde akışta hiç görünmezlerdi.
-      if (entry.kind !== 'arastirma' && (bounds.from || bounds.to)
+      if (entry.kind !== 'arastirma' && !(entry.kind === 'siniflandirilmadi' && !entry.date)
+        && (bounds.from || bounds.to)
         && !within(entry.date, bounds.from, bounds.to)) return false
       return matchesTokens(entry.search, tokens)
     })

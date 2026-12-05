@@ -6,6 +6,7 @@ export interface IssueSummary {
   periodLabel: string
   direct: number
   indirect: number
+  unclassified?: number
   scanned: number
   trials: number
 }

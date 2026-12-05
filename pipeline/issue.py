@@ -17,6 +17,7 @@ import journals
 import net
 import rules
 import taxonomy
+import trials_state
 from config import INDEX, ISSUES, WORK, period_label
 
 STATUS_TR = {
@@ -262,7 +263,8 @@ def merge_external(lists: dict, external_rows: list[dict]) -> list[dict]:
 def build_trials(rows: list[dict], limit: int = 18) -> list[dict]:
     titles_tr = _load("trials_tr.json", {})
     relevant = [t for t in rows if t.get("nct") and fetch.trial_relevant(t)]
-    relevant.sort(key=lambda t: (t.get("firstPost") or "", t.get("resultsPost") or ""), reverse=True)
+    relevant.sort(key=lambda t: max(t.get("firstPost") or "", t.get("resultsPost") or "",
+                                    t.get("lastUpdatePost") or ""), reverse=True)
     out = []
     for trial in relevant[:limit]:
         out.append({
@@ -272,9 +274,11 @@ def build_trials(rows: list[dict], limit: int = 18) -> list[dict]:
             "phase": PHASE_TR.get((trial.get("phase") or "").split(",")[0].strip(),
                                   trial.get("phase") or "belirtilmemiş"),
             "status": STATUS_TR.get(trial.get("status"), trial.get("status") or "belirtilmemiş"),
-            "date": trial.get("resultsPost") or trial.get("firstPost") or "",
+            "date": max(trial.get("firstPost") or "", trial.get("resultsPost") or "",
+                        trial.get("lastUpdatePost") or ""),
             "dates": f"İlk kayıt {trial.get('firstPost') or 'belirtilmemiş'}"
-                     + (f" · sonuç {trial['resultsPost']}" if trial.get("resultsPost") else ""),
+                     + (f" · sonuç {trial['resultsPost']}" if trial.get("resultsPost") else "")
+                     + (f" · son güncelleme {trial['lastUpdatePost']}" if trial.get("lastUpdatePost") else ""),
             "enrollment": trial.get("enrollment") or "belirtilmemiş",
             "primary": trial.get("primary") or "belirtilmemiş",
             "sponsor": " / ".join(x for x in [trial.get("sponsor"), ", ".join(trial.get("countries") or [])] if x),
@@ -298,7 +302,8 @@ def coverage_table(issue_date: str, counts: dict[str, int], use_cache: bool) -> 
         latest = ""
         for days in (30, 365, 1095):
             start = (end - timedelta(days=days)).isoformat()
-            ids = net.esearch(f"({clause}) AND (\"{start}\"[edat] : \"{issue_date}\"[edat])", retmax=20)
+            ids = net.esearch(f"({clause}) AND (\"{start}\"[edat] : \"{issue_date}\"[edat])",
+                              retmax=20, complete=False)
             if ids:
                 root = net.efetch(ids)
                 if root is not None:
@@ -320,19 +325,20 @@ def coverage_table(issue_date: str, counts: dict[str, int], use_cache: bool) -> 
 
 
 def sources_manifest(records_count: int, failed: list[str], scan_start: str = "",
-                     start: str = "", end: str = "") -> dict:
+                     start: str = "", end: str = "", trials_scanned_on: str = "") -> dict:
     issn_total = sum(len(journals.issns_of(row)) for row in journals.rows())
     scanned = [
         f"PubMed — dergi bazlı tarama: {len(journals.rows())} derginin {issn_total} ISSN kaydı (basılı, e-ISSN, eski ISSN) + [edat]",
         "PubMed — konu sorgusu (MeSH + [tiab]) ile liste dışı dergiler",
-        "ClinicalTrials.gov — StudyFirstPostDate ve ResultsFirstPostDate",
-        "Europe PMC — ön baskılar (SRC:PPR)",
+        ("ClinicalTrials.gov — son tarama: " + trials_scanned_on
+         if trials_scanned_on else "ClinicalTrials.gov — son tarama tarihi bilinmiyor"),
         "Crossref — kaynak_esleme.csv dergileri için DOI kayıtları (online ve basılı yayın tarihi)",
-        "Dergi RSS — Elsevier akışları",
         "A grubu dergilerde kardiyak içerik ayrı listelendi",
     ]
+    if any(row.get("source") == "rss" for row in journals.source_map().values()):
+        scanned.append("Dergi RSS — kaynak_esleme.csv içinde etkin olan akışlar")
     if scan_start and start and scan_start != start:
-        scanned.insert(0, f"Günlük tarama: {scan_start} → {end} (son 24 saat); "
+        scanned.insert(0, f"Kaynak taraması: {scan_start} → {end}; "
                           f"kayıtlar {start} → {end} kayan penceresine eklenir")
     return {"scanned": scanned, "failed": failed, "empty": [], "note": ""}
 
@@ -364,9 +370,18 @@ def check_lists(lists: dict, records: list[dict], cls: dict) -> list[str]:
 
 
 def build(issue_date: str, start: str, end: str, *, use_cache: bool = False,
-          cadence: str = 'daily', scan_start: str = "", trials_start: str = "") -> dict:
-    records = _load("pubmed.json", {}).get("records", [])
-    cls = _load("final_cls.json", {})
+          cadence: str = 'daily', scan_start: str = "", trials_start: str = "",
+          raw: bool = False) -> dict:
+    if raw:
+        missing = [name for name in ("pubmed.json", "external.json") if not (WORK / name).is_file()]
+        if missing:
+            raise RuntimeError(f"Ham sayı için kaynak taraması eksik: {', '.join(missing)}")
+    pubmed_data = _load("pubmed.json", {})
+    records = pubmed_data.get("records", [])
+    if raw and ("records" not in pubmed_data or not isinstance(records, list) or any(
+            not isinstance(r, dict) or not r.get("pmid") or not r.get("title") for r in records)):
+        raise ValueError("Ham sayı için PubMed kayıtları geçersiz")
+    cls = {} if raw else _load("final_cls.json", {})
     card_rows = {r["id"]: r for r in _load("cards.jsonl", []) if not r.get("error") and r.get("card")}
     briefs = {r["id"]: r["brief"] for r in _load("briefs.jsonl", [])
               if not r.get("error") and r.get("brief")}
@@ -376,7 +391,7 @@ def build(issue_date: str, start: str, end: str, *, use_cache: bool = False,
 
     pmids = [r["pmid"] for r in records]
     unclassified = [pmid for pmid in pmids if pmid not in cls]
-    if unclassified:
+    if unclassified and not raw:
         # Sınıflandırılamayan kayıt listelere girmez; sayı sessizce eksik kalır.
         # Sayıyı yazmak yerine durup nedeni bildiriyoruz.
         raise RuntimeError(
@@ -389,7 +404,27 @@ def build(issue_date: str, start: str, end: str, *, use_cache: bool = False,
     lists = build_lists(records, cls, card_rows, pmc, briefs)
     enrich(lists, meta)
     tag_scope(lists, affiliations)
-    external = merge_external(lists, external_cls)
+    external = [] if raw else merge_external(lists, external_cls)
+    raw_items = []
+    if raw:
+        raw_items = [_title_item(record) for record in records]
+        known_dois = {str(record.get("doi") or "").lower() for record in records if record.get("doi")}
+        source_data = _load("external.json", {})
+        if any(row.get("error") for row in source_data.get("report", [])):
+            raise RuntimeError("Ham sayı yazılmadı: PubMed dışı kaynak taraması eksik")
+        if not isinstance(source_data.get("records"), list):
+            raise ValueError("Ham sayı için PubMed dışı kayıtlar geçersiz")
+        for item in source_data.get("records", []):
+            doi = str(item.get("doi") or "")
+            if doi and doi.lower() in known_dois:
+                continue
+            if not item.get("title") or not item.get("journal") or not item.get("url"):
+                raise ValueError("Ham sayı için PubMed dışı kaydın başlığı, dergisi veya bağlantısı eksik")
+            raw_items.append({
+                "title": item["title"], "journal": item["journal"], "date": item.get("date") or "",
+                "url": item.get("url") or "", "doi": doi,
+                "source": "Crossref" if item.get("source") == "crossref" else "RSS",
+            })
     trials = build_trials(trials_raw)
 
     for problem in check_lists(lists, records, cls):
@@ -413,9 +448,14 @@ def build(issue_date: str, start: str, end: str, *, use_cache: bool = False,
     feed_errors = [f"{r['journal']} ({r['source']})" for r in report if r.get("error")]
     if feed_errors:
         failed.append("PubMed dışı akış hataları: " + ", ".join(sorted(feed_errors)))
-    sources = sources_manifest(len(records), failed, scan_start=scan_start, start=start, end=end)
+    trial_state = trials_state.load()
+    trial_scanned_on = trial_state["scannedOn"] if trial_state else ""
+    sources = sources_manifest(len(records), failed, scan_start=scan_start, start=start, end=end,
+                               trials_scanned_on=trial_scanned_on)
+    if raw:
+        sources["scanned"] = [s for s in sources["scanned"] if "kardiyak içerik ayrı listelendi" not in s]
     sources["empty"] = empty
-    sources["note"] = ("PubMed'de indeksli olmayan ulusal dergiler bu sayıda taranamadı: "
+    sources["note"] = ("PubMed'de indeksli olmayan ve otomatik kaynağı bulunmayan dergiler taranamadı: "
                        + ", ".join(nonpubmed) + ".") if nonpubmed else ""
 
     issue = {
@@ -424,6 +464,7 @@ def build(issue_date: str, start: str, end: str, *, use_cache: bool = False,
         "windowStart": start,
         "windowEnd": end,
         "scanStart": scan_start or start,
+        "trialsScannedOn": trial_scanned_on,
         "periodLabel": period_label(start, end),
         "generatedAt": datetime.now(timezone(timedelta(hours=3))).isoformat(timespec="seconds"),
         "stats": {
@@ -438,7 +479,7 @@ def build(issue_date: str, start: str, end: str, *, use_cache: bool = False,
             "externalJournals": len([n for n in counts if n not in listed]),
             "turkey": lists["statsTurkey"]["turkey"],
             "turkeyAll": lists["statsTurkey"]["turkeyAll"],
-            "external": len(external),
+            "external": len(raw_items) - len(records) if raw else len(external),
         },
         "journals": journal_rows,
         "direct": lists["direct"],
@@ -450,6 +491,8 @@ def build(issue_date: str, start: str, end: str, *, use_cache: bool = False,
         "unavailable": lists["unavailable"],
         "sources": sources,
         "external": external,
+        "unclassified": raw_items,
+        "aiStatus": "unavailable" if raw else "processed",
         "coverage": coverage,
     }
     return issue
@@ -476,6 +519,7 @@ def write(issue: dict, *, update_index: bool = True) -> str:
             "periodLabel": issue["periodLabel"],
             "direct": direct_n,
             "indirect": indirect_n,
+            "unclassified": len(issue.get("unclassified") or []),
             "scanned": issue["stats"]["scanned"],
             "trials": issue["stats"]["trials"],
         })

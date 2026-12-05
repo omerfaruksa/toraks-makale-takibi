@@ -1,0 +1,2224 @@
+{
+ "scannedOn": "2026-12-02",
+ "records": [
+  {
+   "nct": "NCT07958301",
+   "title": "VATS-Only Versus Hybrid VATS-Laparoscopy in Diaphragmatic Hernia Repair",
+   "phase": "NA",
+   "status": "NOT_YET_RECRUITING",
+   "firstPost": "2026-11-25",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-25",
+   "enrollment": "60",
+   "primary": "Operative Time",
+   "sponsor": "Tanta University",
+   "countries": [],
+   "type": "INTERVENTIONAL",
+   "trigger": "new"
+  },
+  {
+   "nct": "NCT07961772",
+   "title": "Phase 1 Trial of CircRNA-HM2002 Intramyocardial Injection in Ischemic Heart Disease With Reduced Left Ventricular Ejection Fraction",
+   "phase": "PHASE1",
+   "status": "ACTIVE_NOT_RECRUITING",
+   "firstPost": "2026-11-27",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-27",
+   "enrollment": "9",
+   "primary": "Incidence of dose-limiting toxicity (DLT)",
+   "sponsor": "Shanghai CirCode Biomed Co.,Ltd",
+   "countries": [
+    "China"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "new"
+  },
+  {
+   "nct": "NCT07960797",
+   "title": "Effects of Sedation on Inspiratory Effort and Lung Stress After Abdominal Surgery",
+   "phase": "NA",
+   "status": "NOT_YET_RECRUITING",
+   "firstPost": "2026-11-27",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-27",
+   "enrollment": "12",
+   "primary": "Muscle pressure index (Pmus)",
+   "sponsor": "Jian-Xin Zhou",
+   "countries": [
+    "China"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "new"
+  },
+  {
+   "nct": "NCT07961122",
+   "title": "Early Mechanical Insufflation-Exsufflation in Mechanically Ventilated ICU Patients (FREE-BREATH)",
+   "phase": "NA",
+   "status": "NOT_YET_RECRUITING",
+   "firstPost": "2026-11-27",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-27",
+   "enrollment": "80",
+   "primary": "Ventilator-free days (VFD) at 28 days",
+   "sponsor": "Azienda Usl di Bologna",
+   "countries": [
+    "Italy"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "new"
+  },
+  {
+   "nct": "NCT07965152",
+   "title": "Outcomes After Thymectomy in Myasthenia Gravis Patients",
+   "phase": "belirtilmemiş",
+   "status": "NOT_YET_RECRUITING",
+   "firstPost": "2026-11-30",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-30",
+   "enrollment": "90",
+   "primary": "Myasthenia Gravis Composite score",
+   "sponsor": "Assiut University",
+   "countries": [],
+   "type": "OBSERVATIONAL",
+   "trigger": "new"
+  },
+  {
+   "nct": "NCT07952282",
+   "title": "Fibrosis-Associated Lung Cancer Outcomes Network.",
+   "phase": "belirtilmemiş",
+   "status": "NOT_YET_RECRUITING",
+   "firstPost": "2026-11-23",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-23",
+   "enrollment": "300",
+   "primary": "postoperative complications",
+   "sponsor": "Fondazione Policlinico Universitario Agostino Gemelli IRCCS",
+   "countries": [],
+   "type": "OBSERVATIONAL",
+   "trigger": "new"
+  },
+  {
+   "nct": "NCT07955649",
+   "title": "Comparative Effects of Oketani Massage and Reverse Pressure Softening Method in Postpartum Females",
+   "phase": "NA",
+   "status": "COMPLETED",
+   "firstPost": "2026-11-24",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-24",
+   "enrollment": "32",
+   "primary": "Socio-Demographic Questionnaire",
+   "sponsor": "Riphah International University",
+   "countries": [
+    "Pakistan"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "new"
+  },
+  {
+   "nct": "NCT07944820",
+   "title": "Laparoscopic Single Anastomosis Sleeve Ileal vs Laparoscopic Sleeve Gastrectomy With Hiatoplasty in Morbid Obese Patients With Hiatus Hernia",
+   "phase": "NA",
+   "status": "COMPLETED",
+   "firstPost": "2026-11-18",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-18",
+   "enrollment": "70",
+   "primary": "Percentage excess weight loss",
+   "sponsor": "Sohag University",
+   "countries": [
+    "Egypt"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "new"
+  },
+  {
+   "nct": "NCT07949136",
+   "title": "Discoid Excision Versus Segmental Resection for Rectal Endometriosis",
+   "phase": "NA",
+   "status": "RECRUITING",
+   "firstPost": "2026-11-19",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-19",
+   "enrollment": "200",
+   "primary": "Percentage of Participants With Major Bowel-Related Complications",
+   "sponsor": "Alexandria University",
+   "countries": [
+    "Egypt"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "new"
+  },
+  {
+   "nct": "NCT07956377",
+   "title": "Completion Pneumonectomy for Tuberculous Destroyed Lung Complicated by Aspergillosis",
+   "phase": "belirtilmemiş",
+   "status": "COMPLETED",
+   "firstPost": "2026-11-24",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-30",
+   "enrollment": "50",
+   "primary": "30-Day Mortality",
+   "sponsor": "Tanta University",
+   "countries": [
+    "Egypt"
+   ],
+   "type": "OBSERVATIONAL",
+   "trigger": "new"
+  },
+  {
+   "nct": "NCT07956065",
+   "title": "Structured and Adapted Exercise Prehabilitation Before Pulmonary Resection in Patients With Multiple Comorbidities",
+   "phase": "belirtilmemiş",
+   "status": "RECRUITING",
+   "firstPost": "2026-11-24",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-24",
+   "enrollment": "150",
+   "primary": "Change in Maximal Oxygen Uptake Measured by Cardiopulmonary Exercise Testing",
+   "sponsor": "University of Foggia",
+   "countries": [
+    "Italy"
+   ],
+   "type": "OBSERVATIONAL",
+   "trigger": "new"
+  },
+  {
+   "nct": "NCT07950865",
+   "title": "Does the Comprehensive Complication Index Add Value to the Clavien-Dindo Classification After Oesophagectomy for Cancer?",
+   "phase": "belirtilmemiş",
+   "status": "COMPLETED",
+   "firstPost": "2026-11-20",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-20",
+   "enrollment": "273",
+   "primary": "Length of hospital stay in days",
+   "sponsor": "Cantonal Hospital of St. Gallen",
+   "countries": [
+    "Switzerland"
+   ],
+   "type": "OBSERVATIONAL",
+   "trigger": "new"
+  },
+  {
+   "nct": "NCT07967063",
+   "title": "External Tracheal Manipulation-Assisted Bronchial Blocker Placement in Thoracic Surgery",
+   "phase": "NA",
+   "status": "NOT_YET_RECRUITING",
+   "firstPost": "2026-12-01",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-12-01",
+   "enrollment": "72",
+   "primary": "First-attempt success rate of BB placement",
+   "sponsor": "Nanjing First Hospital, Nanjing Medical University",
+   "countries": [],
+   "type": "INTERVENTIONAL",
+   "trigger": "new"
+  },
+  {
+   "nct": "NCT07954232",
+   "title": "Safety and Efficacy of TSF Function in HFT750 Device for Infants (TSF-NEST)",
+   "phase": "NA",
+   "status": "ENROLLING_BY_INVITATION",
+   "firstPost": "2026-11-23",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-23",
+   "enrollment": "20",
+   "primary": "Incidence of Composite Safety Events",
+   "sponsor": "MEKICS Co., Ltd.",
+   "countries": [
+    "South Korea"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "new"
+  },
+  {
+   "nct": "NCT07950358",
+   "title": "A Single-Center, Randomized Controlled Trial of Transcoronary Radiofrequency Ablation Versus Transcoronary Alcohol Ablation for Hypertrophic Obstructive Cardiomyopathy",
+   "phase": "NA",
+   "status": "RECRUITING",
+   "firstPost": "2026-11-20",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-20",
+   "enrollment": "80",
+   "primary": "absolute improvement in peak VO₂",
+   "sponsor": "Ligang Ding",
+   "countries": [
+    "China"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "new"
+  },
+  {
+   "nct": "NCT07946055",
+   "title": "Scapular Mobilization Added to Conventional Exercise in Ankylosing Spondylitis",
+   "phase": "NA",
+   "status": "NOT_YET_RECRUITING",
+   "firstPost": "2026-11-18",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-12-03",
+   "enrollment": "34",
+   "primary": "Chest Expansion",
+   "sponsor": "Izmir Bakircay University",
+   "countries": [
+    "Turkey (Türkiye)"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "new"
+  },
+  {
+   "nct": "NCT07951424",
+   "title": "Clinical Utility Pilot Of Thyroid GuidePx",
+   "phase": "belirtilmemiş",
+   "status": "NOT_YET_RECRUITING",
+   "firstPost": "2026-11-20",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-20",
+   "enrollment": "78",
+   "primary": "Decision Impact. There are three domain-specific endpoints",
+   "sponsor": "M.D. Anderson Cancer Center",
+   "countries": [
+    "United States"
+   ],
+   "type": "OBSERVATIONAL",
+   "trigger": "new"
+  },
+  {
+   "nct": "NCT07955545",
+   "title": "Perioperative Biomarkers in Thoracic Surgery",
+   "phase": "NA",
+   "status": "NOT_YET_RECRUITING",
+   "firstPost": "2026-11-24",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-30",
+   "enrollment": "80",
+   "primary": "Peak Serum Interleukin-6 (IL-6) Concentration",
+   "sponsor": "Tanta University",
+   "countries": [],
+   "type": "INTERVENTIONAL",
+   "trigger": "new"
+  },
+  {
+   "nct": "NCT07944469",
+   "title": "Cryoablation Versus Standard Nerve Block for Pain Control After Lung Surgery",
+   "phase": "NA",
+   "status": "ENROLLING_BY_INVITATION",
+   "firstPost": "2026-11-18",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-18",
+   "enrollment": "80",
+   "primary": "Postoperative pain intensity at rest and during coughing measured using the Numeric Rating Scale (NRS)",
+   "sponsor": "University Medical Centre Maribor",
+   "countries": [
+    "Slovenia"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "new"
+  },
+  {
+   "nct": "NCT07949123",
+   "title": "INSPiRE - INtercostal Single Port Robot Evaluation",
+   "phase": "NA",
+   "status": "ACTIVE_NOT_RECRUITING",
+   "firstPost": "2026-11-19",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-19",
+   "enrollment": "30",
+   "primary": "Total percentage of major complications",
+   "sponsor": "Regina Elena Cancer Institute",
+   "countries": [
+    "Italy"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "new"
+  },
+  {
+   "nct": "NCT07968831",
+   "title": "Awake, Non-Intubated Single-Port vs. Conventional Multi-Port VATS Pericardial Window",
+   "phase": "NA",
+   "status": "NOT_YET_RECRUITING",
+   "firstPost": "2026-12-02",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-12-02",
+   "enrollment": "60",
+   "primary": "Procedure Completion Success",
+   "sponsor": "Tanta University",
+   "countries": [],
+   "type": "INTERVENTIONAL",
+   "trigger": "new"
+  },
+  {
+   "nct": "NCT07953413",
+   "title": "Inhaled Treprostinil Response Assessed by Hyperpolarized 129Xe MRI in Adults With Pulmonary Hypertension Associated With Interstitial Lung Disease (X-TRIPP)",
+   "phase": "PHASE2",
+   "status": "NOT_YET_RECRUITING",
+   "firstPost": "2026-11-23",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-23",
+   "enrollment": "12",
+   "primary": "Change in 6MWT",
+   "sponsor": "Bastiaan Driehuys",
+   "countries": [
+    "United States"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "new"
+  },
+  {
+   "nct": "NCT07957807",
+   "title": "3D Video to Measure Breathing and Breathing-Muscle Activity",
+   "phase": "NA",
+   "status": "NOT_YET_RECRUITING",
+   "firstPost": "2026-11-24",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-24",
+   "enrollment": "10",
+   "primary": "Agreement between video-estimated and spirometry-measured tidal volume (bias)",
+   "sponsor": "EssaiClinique_KINEVENT",
+   "countries": [],
+   "type": "INTERVENTIONAL",
+   "trigger": "new"
+  },
+  {
+   "nct": "NCT07969897",
+   "title": "Flow-controlled and Pressure-controlled Ventilation in One-lung Ventilation in Chronic Obstructive Pulmonary Disease",
+   "phase": "NA",
+   "status": "RECRUITING",
+   "firstPost": "2026-12-02",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-12-02",
+   "enrollment": "96",
+   "primary": "Carbon dioxide elimination (end-tidal carbon dioxide (ETCO₂) - partial arterial carbon dioxide (PaCO₂))",
+   "sponsor": "Kocaeli City Hospital",
+   "countries": [
+    "Turkey (Türkiye)"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "new"
+  },
+  {
+   "nct": "NCT03127995",
+   "title": "Hypofractionated vs Standard Radiotherapy in Breast Cancer With an Indication for Regional Lymph Node Irradiation About Lymphedema Occurrence",
+   "phase": "NA",
+   "status": "ACTIVE_NOT_RECRUITING",
+   "firstPost": "2017-04-25",
+   "resultsPost": "2026-11-20",
+   "lastUpdatePost": "2026-11-20",
+   "enrollment": "1265",
+   "primary": "Arm Lymphedema",
+   "sponsor": "UNICANCER",
+   "countries": [
+    "France"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "results"
+  },
+  {
+   "nct": "NCT04708782",
+   "title": "Study of Efficacy and Safety of Inhaled Treprostinil in Subjects With Idiopathic Pulmonary Fibrosis",
+   "phase": "PHASE3",
+   "status": "COMPLETED",
+   "firstPost": "2021-01-14",
+   "resultsPost": "2026-11-20",
+   "lastUpdatePost": "2026-11-20",
+   "enrollment": "598",
+   "primary": "Change in Absolute FVC From Baseline to Week 52",
+   "sponsor": "United Therapeutics",
+   "countries": [
+    "United States",
+    "Canada"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "results"
+  },
+  {
+   "nct": "NCT07380308",
+   "title": "\" Development of Primary Cultures of Diaphragmatic Myoblasts for Basic Research Purposes \"",
+   "phase": "belirtilmemiş",
+   "status": "NOT_YET_RECRUITING",
+   "firstPost": "2026-02-02",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-24",
+   "enrollment": "10",
+   "primary": "Molecular characteristics",
+   "sponsor": "Assistance Publique - Hôpitaux de Paris",
+   "countries": [
+    "France"
+   ],
+   "type": "OBSERVATIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT07752420",
+   "title": "Effects of Structural Integration on Chest Wall Expansion Among COPD Patients",
+   "phase": "NA",
+   "status": "COMPLETED",
+   "firstPost": "2026-08-07",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-19",
+   "enrollment": "60",
+   "primary": "Change from Baseline in the Mean Axillary expansion (cm) at the end of 10 weeks",
+   "sponsor": "Green International University",
+   "countries": [
+    "Pakistan"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT03425643",
+   "title": "Efficacy and Safety of Pembrolizumab (MK-3475) With Platinum Doublet Chemotherapy as Neoadjuvant/Adjuvant Therapy for Participants With Resectable Stage II, IIIA, and Resectable IIIB (T3-4N2) Non-small Cell Lung Cancer (MK-3475-671/KEYNOTE-671)",
+   "phase": "PHASE3",
+   "status": "COMPLETED",
+   "firstPost": "2018-02-07",
+   "resultsPost": "2024-09-19",
+   "lastUpdatePost": "2026-11-20",
+   "enrollment": "797",
+   "primary": "Event Free Survival (EFS)",
+   "sponsor": "Merck Sharp & Dohme LLC",
+   "countries": [
+    "United States",
+    "Argentina",
+    "Australia"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT01064648",
+   "title": "Pemetrexed Disodium and Cisplatin With or Without Cediranib Maleate in Treating Patients With Malignant Pleural Mesothelioma",
+   "phase": "PHASE1, PHASE2",
+   "status": "ACTIVE_NOT_RECRUITING",
+   "firstPost": "2010-02-08",
+   "resultsPost": "2020-02-05",
+   "lastUpdatePost": "2026-11-18",
+   "enrollment": "117",
+   "primary": "Maximum Tolerated Dose of Cediranib in Combination With Cisplatin and Pemetrexed (Phase I)",
+   "sponsor": "National Cancer Institute (NCI)",
+   "countries": [
+    "United States"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT07312149",
+   "title": "Isolation of Pulmonary Veins Using the Box Technique in Patients Undergoing Sternotomy",
+   "phase": "belirtilmemiş",
+   "status": "NOT_YET_RECRUITING",
+   "firstPost": "2025-12-31",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-19",
+   "enrollment": "200",
+   "primary": "Evaluate the efficacy of the PWI box, using GeminiS in combination with other cardiac surgery procedures via sternotomy, at 1 year post-operatively using 24-hour Holter monitoring.",
+   "sponsor": "Nantes University Hospital",
+   "countries": [
+    "France"
+   ],
+   "type": "OBSERVATIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT05208619",
+   "title": "Comparison of Different Methods for Intra- and Postoperative Pain Therapy in Thoracic Surgery",
+   "phase": "NA",
+   "status": "COMPLETED",
+   "firstPost": "2022-01-26",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-24",
+   "enrollment": "80",
+   "primary": "Opiate consumption",
+   "sponsor": "University Hospital, Bonn",
+   "countries": [
+    "Germany"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT07718178",
+   "title": "Effect of Thoracic Mobilization in People With Central Obesity",
+   "phase": "NA",
+   "status": "ACTIVE_NOT_RECRUITING",
+   "firstPost": "2026-07-21",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-27",
+   "enrollment": "60",
+   "primary": "Forced Vital Capacity",
+   "sponsor": "Cairo University",
+   "countries": [
+    "Egypt"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT07294755",
+   "title": "The Impact of Intrapleural Block on Postoperative Pain Caused by Drainage Tubes After Thoracoscopic Surgery",
+   "phase": "NA",
+   "status": "RECRUITING",
+   "firstPost": "2025-12-19",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-12-01",
+   "enrollment": "300",
+   "primary": "Numeric Rating Scale (NRS) scores for resting, movement, and coughing",
+   "sponsor": "Chinese PLA General Hospital",
+   "countries": [
+    "China"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT07483996",
+   "title": "Cryoablation Versus Lumpectomy in Early-Stage Breast Cancer",
+   "phase": "PHASE3",
+   "status": "NOT_YET_RECRUITING",
+   "firstPost": "2026-03-19",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-12-01",
+   "enrollment": "938",
+   "primary": "Ipsilateral breast cancer recurrence",
+   "sponsor": "Franciscus Gasthuis & Vlietland (Hospital)",
+   "countries": [],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT06681701",
+   "title": "Effectiveness of Combined Manual Therapy and Pulmonary Exercises on Ventilatory Function in Patients With Restrictive Lung Diseases",
+   "phase": "NA",
+   "status": "COMPLETED",
+   "firstPost": "2024-11-08",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-25",
+   "enrollment": "48",
+   "primary": "Pulmonary function tests: Assessed by a previously calibrated portable spirometer was used (Niscomed Contec automated spirometer, 97LX89WX36mm). It is a valid test with higher reliability, as ICC = 0.912 for FVC, ICC = 0.953 for FEV1, and ICC = 0.874 for",
+   "sponsor": "South Valley University",
+   "countries": [
+    "Egypt"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT07775040",
+   "title": "Spatially Fractionated Radiotherapy With Tislelizumab and Chemotherapy for Bulky Stage III NSCLC: A Phase II Trial",
+   "phase": "PHASE2",
+   "status": "RECRUITING",
+   "firstPost": "2026-08-20",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-19",
+   "enrollment": "43",
+   "primary": "Major Pathological Response (MPR) Rate",
+   "sponsor": "Sichuan Cancer Hospital and Research Institute",
+   "countries": [
+    "China"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT02400216",
+   "title": "Deciphering the Mechanisms Involved in Microbial Translocation Across the Spectrum of HCV Associated Liver Fibrosis",
+   "phase": "belirtilmemiş",
+   "status": "COMPLETED",
+   "firstPost": "2015-03-27",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-30",
+   "enrollment": "30",
+   "primary": "Microbial product detection rate",
+   "sponsor": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK)",
+   "countries": [
+    "United States"
+   ],
+   "type": "OBSERVATIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT07357571",
+   "title": "Preoperative Prediction of Lymph Node Metastasis in T1N0M0 Papillary Thyroid Carcinoma by Using Contrast-enhanced Ultrasound",
+   "phase": "belirtilmemiş",
+   "status": "RECRUITING",
+   "firstPost": "2026-01-22",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-24",
+   "enrollment": "600",
+   "primary": "Invasiveness",
+   "sponsor": "Sun Yat-Sen Memorial Hospital of Sun Yat-Sen University",
+   "countries": [
+    "China"
+   ],
+   "type": "OBSERVATIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT06082037",
+   "title": "A Study to Test How Effective Belumosudil Tablets Are for Treating Adult Participants With Chronic Lung Allograft Dysfunction",
+   "phase": "PHASE3",
+   "status": "RECRUITING",
+   "firstPost": "2023-10-13",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-12-01",
+   "enrollment": "180",
+   "primary": "Percent change from baseline to Week 26 in forced expiratory volume in 1 second (FEV1)",
+   "sponsor": "Sanofi",
+   "countries": [
+    "United States",
+    "Australia",
+    "Austria"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT07895394",
+   "title": "Immunogenicity and Safety of Respiratory Syncytial Virus Vaccine in Lung Transplant Recipients",
+   "phase": "PHASE4",
+   "status": "RECRUITING",
+   "firstPost": "2026-10-26",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-18",
+   "enrollment": "80",
+   "primary": "Humoral immune response (neutralizing antibody)",
+   "sponsor": "Seoul National University Hospital",
+   "countries": [
+    "South Korea"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT06452277",
+   "title": "A Study to Learn More About How Well Sevabertinib Works and How Safe it is Compared With Standard Treatment, in Participants Who Have Advanced Non-small Cell Lung Cancer (NSCLC) With Mutations of the Human Epidermal Growth Factor Receptor 2 (HER2)",
+   "phase": "PHASE3",
+   "status": "RECRUITING",
+   "firstPost": "2024-06-11",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-30",
+   "enrollment": "444",
+   "primary": "Progression free survival (PFS) per RECIST 1.1 as assessed by BICR",
+   "sponsor": "Bayer",
+   "countries": [
+    "United States",
+    "Argentina",
+    "Australia"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT03936478",
+   "title": "Real-Time MRI-Guided 3-Fraction Accelerated Partial Breast Irradiation in Early Breast Cancer",
+   "phase": "PHASE2",
+   "status": "ACTIVE_NOT_RECRUITING",
+   "firstPost": "2019-05-03",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-30",
+   "enrollment": "16",
+   "primary": "Physician Reported Cosmesis: 1-year",
+   "sponsor": "University of Wisconsin, Madison",
+   "countries": [
+    "United States"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT06114108",
+   "title": "Trial Comparing Systemic Therapy Alone and With Local Ablative Treatment for Stage IV Non-Small Cell Lung Cancer Patients",
+   "phase": "NA",
+   "status": "RECRUITING",
+   "firstPost": "2023-11-02",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-19",
+   "enrollment": "128",
+   "primary": "Progression-free survival (PFS): superiority of local ablative therapy (LAT) plus standard of care (SoC) versus SoC alone",
+   "sponsor": "Swiss Cancer Institute",
+   "countries": [
+    "Switzerland"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT07659483",
+   "title": "Cerebral Oximetry-Guided Low FiO2 Strategies in Thoracic Surgery.",
+   "phase": "NA",
+   "status": "RECRUITING",
+   "firstPost": "2026-06-22",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-12-01",
+   "enrollment": "60",
+   "primary": "Incidence of Postoperative Delirium",
+   "sponsor": "Dicle University",
+   "countries": [
+    "Turkey (Türkiye)"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT07816185",
+   "title": "A Phase 3 Trial of Inhaled Mosliciguat in PH-ILD (PHrontier)",
+   "phase": "PHASE3",
+   "status": "RECRUITING",
+   "firstPost": "2026-09-11",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-27",
+   "enrollment": "378",
+   "primary": "Change from Baseline in 6-Minute Walk Distance (6MWD)",
+   "sponsor": "Pulmovant, Inc.",
+   "countries": [
+    "United States"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT06794359",
+   "title": "Minimally Invasive Coronary Artery Bypass Surgery in Patients With Multi Vessel Coronary Disease",
+   "phase": "NA",
+   "status": "ACTIVE_NOT_RECRUITING",
+   "firstPost": "2025-01-27",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-12-02",
+   "enrollment": "100",
+   "primary": "Feasibility and safety of proposed revascularization through minimally invasive approach",
+   "sponsor": "University of Sao Paulo General Hospital",
+   "countries": [
+    "Brazil"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT07803718",
+   "title": "Rotational Atherectomy and Drug-Coated Balloon Angioplasty With Embolic Protection for Superficial Femoral Artery Occlusions",
+   "phase": "NA",
+   "status": "NOT_YET_RECRUITING",
+   "firstPost": "2026-09-04",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-18",
+   "enrollment": "60",
+   "primary": "Primary Patency of the Treated Superficial Femoral Artery Segment at 12 Months",
+   "sponsor": "Sakarya University",
+   "countries": [
+    "Turkey (Türkiye)"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT07515001",
+   "title": "Lung Ultrasound Score for Predicting Postoperative Oxygen Requirement and Pulmonary Complications in Major Surgery",
+   "phase": "belirtilmemiş",
+   "status": "RECRUITING",
+   "firstPost": "2026-04-07",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-12-01",
+   "enrollment": "97",
+   "primary": "Early Postoperative Oxygen Requirement",
+   "sponsor": "Dicle University",
+   "countries": [
+    "Turkey (Türkiye)"
+   ],
+   "type": "OBSERVATIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT03394365",
+   "title": "A Phase 3 Study of Tabelecleucel for Participants With Epstein-Barr Virus-Associated Post-Transplant Lymphoproliferative Disease After Failure With Rituximab or Rituximab and Chemotherapy",
+   "phase": "PHASE3",
+   "status": "RECRUITING",
+   "firstPost": "2018-01-09",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-20",
+   "enrollment": "115",
+   "primary": "Objective Response Rate (ORR) in the Analysis Cohorts C-SOT, C-HCT, and Combined Population (C-SOT-R+C, C-SOT-R-Ci, and C-HCT) Who Received Commercial Product, or a Product Manufactured Using a Comparable PV",
+   "sponsor": "Pierre Fabre Medicament",
+   "countries": [
+    "United States",
+    "Australia",
+    "Austria"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT03444259",
+   "title": "Prospective Project to Identify Biomarkers of Morbidity and Mortality in Cardiovascular Interventional Patients",
+   "phase": "belirtilmemiş",
+   "status": "ACTIVE_NOT_RECRUITING",
+   "firstPost": "2018-02-23",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-25",
+   "enrollment": "1001",
+   "primary": "Atrial fibrillation",
+   "sponsor": "University of Turku",
+   "countries": [
+    "Finland"
+   ],
+   "type": "OBSERVATIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT05302752",
+   "title": "Quantification and Repeatability of Magnetic Stimulation",
+   "phase": "NA",
+   "status": "ACTIVE_NOT_RECRUITING",
+   "firstPost": "2022-03-31",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-19",
+   "enrollment": "16",
+   "primary": "Diaphragm contractility",
+   "sponsor": "Swiss Federal Institute of Technology",
+   "countries": [
+    "Switzerland"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT07823075",
+   "title": "Efficacy and Safety of Intrapleural Fibrinolytic Therapy in Tuberculous Pleural Effusion Versus Non-Tuberculous Pleural Infection",
+   "phase": "belirtilmemiş",
+   "status": "NOT_YET_RECRUITING",
+   "firstPost": "2026-09-16",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-27",
+   "enrollment": "160",
+   "primary": "Percentage reduction in pleural opacity area on chest radiograph following IPFT",
+   "sponsor": "National University of Malaysia",
+   "countries": [
+    "Malaysia"
+   ],
+   "type": "OBSERVATIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT06161441",
+   "title": "A Trial to Learn if the Combination of Fianlimab, Cemiplimab, and Chemotherapy is Safe and Works Better Than the Combination of Cemiplimab and Chemotherapy in Adult Patients With Non-Small Cell Lung Cancer That Can be Treated With Surgery",
+   "phase": "PHASE2",
+   "status": "ACTIVE_NOT_RECRUITING",
+   "firstPost": "2023-12-07",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-24",
+   "enrollment": "195",
+   "primary": "Pathological complete response (pCR) as evaluated by blinded independent pathological review (BIPR) in post-treatment resected tumor samples",
+   "sponsor": "Regeneron Pharmaceuticals",
+   "countries": [
+    "United States",
+    "Australia",
+    "Chile"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT06897501",
+   "title": "Postoperative Vocal Cord Palsy Between Double-lumen Endobronchial Tube and Bronchial Blocker for Robot-assisted Esophagectomy",
+   "phase": "NA",
+   "status": "RECRUITING",
+   "firstPost": "2025-03-27",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-30",
+   "enrollment": "202",
+   "primary": "Postoperative vocal cord palsy",
+   "sponsor": "Samsung Medical Center",
+   "countries": [
+    "South Korea"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT04715425",
+   "title": "Thoracoscopic Surgical Versus Catheter Ablation Approaches for Primary Treatment of Persistent Atrial Fibrillation",
+   "phase": "NA",
+   "status": "RECRUITING",
+   "firstPost": "2021-01-20",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-27",
+   "enrollment": "170",
+   "primary": "Freedom of AF, defined as absence of any atrial tachyarrhythmia",
+   "sponsor": "Academisch Medisch Centrum - Universiteit van Amsterdam (AMC-UvA)",
+   "countries": [
+    "Netherlands"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT07516379",
+   "title": "GRAfT 2.0. A Multimodal Prospective Approach to Define the Mechanisms and Clinical Features of Acute and Chronic Rejection in Lung Transplantation",
+   "phase": "belirtilmemiş",
+   "status": "RECRUITING",
+   "firstPost": "2026-04-08",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-12-01",
+   "enrollment": "100",
+   "primary": "Multi-omic molecular differences between DSA+ participants who progress to AMR (DSA+/AMR+), and DSA+ participants who do not progress to AMR (DSA+/AMR-), and DSA- participants",
+   "sponsor": "National Heart, Lung, and Blood Institute (NHLBI)",
+   "countries": [
+    "United States"
+   ],
+   "type": "OBSERVATIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT07810413",
+   "title": "Anrikefon Injection for Postoperative Analgesia in Thoracoscopic Lung Surgery: A Randomized, Double-Blind, Active-Controlled, Parallel-Group, Single-Center Clinical Study",
+   "phase": "NA",
+   "status": "RECRUITING",
+   "firstPost": "2026-09-09",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-20",
+   "enrollment": "88",
+   "primary": "Sum of Pain Intensity Difference over 24 Hours (SPID₂₄)",
+   "sponsor": "The First People's Hospital of Lianyungang",
+   "countries": [
+    "China"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT01672749",
+   "title": "Evaluation of a Modern System to Allow for Growth in Children With Scoliosis Versus a Conventional Treatment",
+   "phase": "belirtilmemiş",
+   "status": "COMPLETED",
+   "firstPost": "2012-08-27",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-27",
+   "enrollment": "18",
+   "primary": "Number of re-operations",
+   "sponsor": "AO Innovation Translation Center",
+   "countries": [
+    "Switzerland",
+    "United Kingdom"
+   ],
+   "type": "OBSERVATIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT07914751",
+   "title": "Methadone Versus Standard of Care for Pain Control in Minimally Invasive Lung Resection Surgery",
+   "phase": "PHASE4",
+   "status": "NOT_YET_RECRUITING",
+   "firstPost": "2026-11-04",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-20",
+   "enrollment": "150",
+   "primary": "Morphine Milligram Equivalents-24",
+   "sponsor": "Wake Forest University Health Sciences",
+   "countries": [
+    "United States"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT07527702",
+   "title": "Low (-4) vs Physiologic (-8) Pressure Digital Continuous Suction After Lung Resection",
+   "phase": "NA",
+   "status": "COMPLETED",
+   "firstPost": "2026-04-14",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-30",
+   "enrollment": "160",
+   "primary": "Duration of postoperative air leak (days)",
+   "sponsor": "Seoul National University Hospital",
+   "countries": [
+    "South Korea"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT07247461",
+   "title": "Transthoracic Drainage of Lung Abscesses. A National Randomized Trial.",
+   "phase": "NA",
+   "status": "RECRUITING",
+   "firstPost": "2025-11-25",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-30",
+   "enrollment": "84",
+   "primary": "Length of hospital stay",
+   "sponsor": "University of Aarhus",
+   "countries": [
+    "Denmark"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT05738720",
+   "title": "Effect of Home Based Pulmonary Rehabilitation on Exacerbation and Hospital Admission in Severe COPD",
+   "phase": "NA",
+   "status": "RECRUITING",
+   "firstPost": "2023-02-22",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-18",
+   "enrollment": "24",
+   "primary": "Number of exacerbations follow-up",
+   "sponsor": "Saglik Bilimleri Universitesi",
+   "countries": [
+    "Turkey (Türkiye)"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT05825482",
+   "title": "Breast Margin Study: Routine Cavity Shave Margins Vs. Selective Margins Using Savi Scout®",
+   "phase": "NA",
+   "status": "COMPLETED",
+   "firstPost": "2023-04-24",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-12-02",
+   "enrollment": "32",
+   "primary": "Determine the difference in positive margin rate between the two methods.",
+   "sponsor": "Case Comprehensive Cancer Center",
+   "countries": [
+    "United States"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT01799538",
+   "title": "Nebulized or Inhaled Albuterol for Lymphangioleiomyomatosis",
+   "phase": "PHASE1, PHASE2",
+   "status": "RECRUITING",
+   "firstPost": "2013-02-26",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-30",
+   "enrollment": "100",
+   "primary": "Greater improvement in lung function with nebulized albuterol.",
+   "sponsor": "National Heart, Lung, and Blood Institute (NHLBI)",
+   "countries": [
+    "United States"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT06677879",
+   "title": "A Prospective Cohort Study of Proton and Photon Therapy for Left-sided Breast Cancer.",
+   "phase": "NA",
+   "status": "RECRUITING",
+   "firstPost": "2024-11-07",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-27",
+   "enrollment": "780",
+   "primary": "The rate of patients who develop radiation-associated toxicity (≥ 2 degree) in 2 years",
+   "sponsor": "Shanghai Proton and Heavy Ion Center",
+   "countries": [
+    "China"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT05255991",
+   "title": "Multinational Study of Efficacy and Safety of Inhaled Treprostinil in Subjects With Idiopathic Pulmonary Fibrosis",
+   "phase": "PHASE3",
+   "status": "COMPLETED",
+   "firstPost": "2022-02-25",
+   "resultsPost": "2026-10-15",
+   "lastUpdatePost": "2026-11-24",
+   "enrollment": "597",
+   "primary": "Change in Absolute FVC From Baseline to Week 52",
+   "sponsor": "United Therapeutics",
+   "countries": [
+    "Argentina",
+    "Australia",
+    "Belgium"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT07744568",
+   "title": "A Study Comparing ETHICON™ 4000 Stapler System With Standard of Care Stapling Devices in Adults Undergoing Gastric and Thoracic Procedures",
+   "phase": "NA",
+   "status": "NOT_YET_RECRUITING",
+   "firstPost": "2026-08-04",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-12-01",
+   "enrollment": "300",
+   "primary": "Gastrointestinal- Percentage of Firings Associated with Each Intraoperative Grade of Bleeding at the Staple Line",
+   "sponsor": "Ethicon Endo-Surgery",
+   "countries": [],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT02812290",
+   "title": "Diagnostic and Therapeutic Applications of Microarrays in Lung Transplantation",
+   "phase": "belirtilmemiş",
+   "status": "RECRUITING",
+   "firstPost": "2016-06-24",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-23",
+   "enrollment": "700",
+   "primary": "Report the molecular scores (probability) of lung transplant disease in a reference set of 600 transbronchial biopsies.",
+   "sponsor": "University of Alberta",
+   "countries": [
+    "United States",
+    "Australia",
+    "Austria"
+   ],
+   "type": "OBSERVATIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT06425874",
+   "title": "The Impact of Socioeconomic Determinants on the Patient Reported Outcomes in Young Breast Cancer Patients After Breast Surgery",
+   "phase": "belirtilmemiş",
+   "status": "TERMINATED",
+   "firstPost": "2024-05-22",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-19",
+   "enrollment": "321",
+   "primary": "Participant's breast satisfaction assessed by BREAST-Q questionnaire version 2.0",
+   "sponsor": "Sun Yat-Sen Memorial Hospital of Sun Yat-Sen University",
+   "countries": [
+    "China"
+   ],
+   "type": "OBSERVATIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT06587152",
+   "title": "Clinical Trial to Evaluate the Efficacy and Safety of a Thoracic and Abdominal Endoscopic Surgical System",
+   "phase": "NA",
+   "status": "COMPLETED",
+   "firstPost": "2024-09-19",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-30",
+   "enrollment": "60",
+   "primary": "Surgical non-referral rate",
+   "sponsor": "Cornerstone Robotics",
+   "countries": [
+    "China"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT07680907",
+   "title": "A Real World Study of Participants With Non-Small Cell Lung Cancer (NSCLC) With Epidermal Growth Factor Receptor Mutation (EGFRm)",
+   "phase": "belirtilmemiş",
+   "status": "NOT_YET_RECRUITING",
+   "firstPost": "2026-07-02",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-12-01",
+   "enrollment": "250",
+   "primary": "Sociodemographic Characteristics: Age",
+   "sponsor": "Janssen-Cilag Farmaceutica Ltda.",
+   "countries": [],
+   "type": "OBSERVATIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT07162506",
+   "title": "dCRT vs. Surgery in Resectable ESCC Patients Achieving cCR/PR After Induction Chemoimmunotherapy",
+   "phase": "PHASE2",
+   "status": "RECRUITING",
+   "firstPost": "2025-09-09",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-24",
+   "enrollment": "120",
+   "primary": "DFS",
+   "sponsor": "Tianjin Medical University Cancer Institute and Hospital",
+   "countries": [
+    "China"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT07238348",
+   "title": "Analgesic Effectiveness of SPSIPB Versus Thoracic Epidural and Systemic Opioid Analgesia After VATS (SPSIPB-VATS)",
+   "phase": "belirtilmemiş",
+   "status": "COMPLETED",
+   "firstPost": "2025-11-20",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-30",
+   "enrollment": "120",
+   "primary": "Opioid Consumption",
+   "sponsor": "Karadeniz Technical University",
+   "countries": [
+    "Turkey (Türkiye)"
+   ],
+   "type": "OBSERVATIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT07725172",
+   "title": "Radiation Therapy and Thymus Function in Young Women With Breast Cancer",
+   "phase": "belirtilmemiş",
+   "status": "RECRUITING",
+   "firstPost": "2026-07-24",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-24",
+   "enrollment": "125",
+   "primary": "Level of signal joint T cell Receptor Exclusion Circles (sjTREC) in peripheral blood T cells",
+   "sponsor": "Duke University",
+   "countries": [
+    "United States"
+   ],
+   "type": "OBSERVATIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT06146270",
+   "title": "Russian Registry of Surgical OutcomeS",
+   "phase": "belirtilmemiş",
+   "status": "RECRUITING",
+   "firstPost": "2023-11-24",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-12-01",
+   "enrollment": "162000",
+   "primary": "Postoperative mortality",
+   "sponsor": "Russian Federation of Anesthesiologists and Reanimatologists",
+   "countries": [
+    "Russia"
+   ],
+   "type": "OBSERVATIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT04894877",
+   "title": "ISCHEMIA-EXTEND (Extended Follow-up)",
+   "phase": "belirtilmemiş",
+   "status": "COMPLETED",
+   "firstPost": "2021-05-20",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-12-02",
+   "enrollment": "5179",
+   "primary": "Cumulative Event Rate of Death: All-Cause",
+   "sponsor": "NYU Langone Health",
+   "countries": [],
+   "type": "OBSERVATIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT03228537",
+   "title": "Atezolizumab, Pemetrexed Disodium, Cisplatin, and Surgery With or Without Radiation Therapy in Treating Patients With Stage I-III Pleural Malignant Mesothelioma",
+   "phase": "PHASE1",
+   "status": "ACTIVE_NOT_RECRUITING",
+   "firstPost": "2017-07-25",
+   "resultsPost": "2024-03-05",
+   "lastUpdatePost": "2026-11-18",
+   "enrollment": "28",
+   "primary": "Feasibility of Neoadjuvant Cisplatin-Pemetrexed-Atezolizumab, Surgery +/- Radiation, and Maintenance Therapy.",
+   "sponsor": "National Cancer Institute (NCI)",
+   "countries": [
+    "United States"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT07173855",
+   "title": "Effect of Protocolized Magnesium Replacement on Mortality and Atrial Fibrillation in Critically Ill Patients",
+   "phase": "PHASE4",
+   "status": "ACTIVE_NOT_RECRUITING",
+   "firstPost": "2025-09-15",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-25",
+   "enrollment": "3853",
+   "primary": "30-day ordinal composite of hospital mortality and days free of atrial fibrillation in ICU",
+   "sponsor": "Scarborough General Hospital",
+   "countries": [
+    "Canada"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT01153035",
+   "title": "Excision Followed by Radiofrequency Ablation for Breast Cancer",
+   "phase": "NA",
+   "status": "ACTIVE_NOT_RECRUITING",
+   "firstPost": "2010-06-29",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-24",
+   "enrollment": "104",
+   "primary": "Estimate the re-excision rate for close (<3mm) or positive margins",
+   "sponsor": "University of Arkansas",
+   "countries": [
+    "United States"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT07338617",
+   "title": "Point of Care Ultrasound (POCUS) for Diagnosis and Treatment of Fractures in the Costal Cartilage",
+   "phase": "belirtilmemiş",
+   "status": "NOT_YET_RECRUITING",
+   "firstPost": "2026-01-14",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-27",
+   "enrollment": "100",
+   "primary": "Sensitivity and specificity of POCUS for injuries in rib cartilage compared to CT.",
+   "sponsor": "Sahlgrenska University Hospital",
+   "countries": [
+    "Sweden"
+   ],
+   "type": "OBSERVATIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT05584722",
+   "title": "Risk and Resilience in Pulmonary Arterial Hypertension and Genetically Susceptible Individuals",
+   "phase": "belirtilmemiş",
+   "status": "RECRUITING",
+   "firstPost": "2022-10-18",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-12-02",
+   "enrollment": "150",
+   "primary": "Change in Quality of Life as measured by the emPHasis-10",
+   "sponsor": "Vanderbilt University Medical Center",
+   "countries": [
+    "United States"
+   ],
+   "type": "OBSERVATIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT06036979",
+   "title": "Preoperative Erector Spinae Plane Block Versus Paravertebral Plane Block in Decreasing Post Mastectomy Pain Syndrome",
+   "phase": "NA",
+   "status": "COMPLETED",
+   "firstPost": "2023-09-14",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-18",
+   "enrollment": "51",
+   "primary": "The primary outcome is to assess the incidence of PMPS 3 months after surgery.",
+   "sponsor": "National Cancer Institute, Egypt",
+   "countries": [
+    "Egypt"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT03422003",
+   "title": "Study of Radiation Fractionation on Patient Outcomes After Breast REConstruction (FABREC) for Invasive Breast Carcinoma",
+   "phase": "NA",
+   "status": "ACTIVE_NOT_RECRUITING",
+   "firstPost": "2018-02-05",
+   "resultsPost": "2024-11-01",
+   "lastUpdatePost": "2026-11-30",
+   "enrollment": "400",
+   "primary": "Patient Reported Outcomes Using the FACT-B",
+   "sponsor": "Dana-Farber Cancer Institute",
+   "countries": [
+    "United States"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT07590596",
+   "title": "Preoperative Decision-Making in Patients With Pulmonary Nodules Suspected of Lung Cancer",
+   "phase": "belirtilmemiş",
+   "status": "RECRUITING",
+   "firstPost": "2026-05-15",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-27",
+   "enrollment": "230",
+   "primary": "Decisional Conflict Scale Score",
+   "sponsor": "Sichuan Cancer Hospital and Research Institute",
+   "countries": [
+    "China"
+   ],
+   "type": "OBSERVATIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT07434739",
+   "title": "PAravertebral CaTheter Versus Epidural Analgesia in Totally Minimally Invasive Esophagectomies",
+   "phase": "NA",
+   "status": "RECRUITING",
+   "firstPost": "2026-02-27",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-23",
+   "enrollment": "506",
+   "primary": "The non-inferiority of paravertebral catheter analgesia compared to epidural analgesia in terms of quality of recovery (QoR-15) on postoperative day three in patients undergoing totally minimally invasive esophageal cancer surgery.",
+   "sponsor": "University Hospital, Lille",
+   "countries": [
+    "France"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT07378319",
+   "title": "Dextrose Hydrodissection for Post-Breast Cancer Chest Wall and Axillary Tightness.",
+   "phase": "NA",
+   "status": "COMPLETED",
+   "firstPost": "2026-01-30",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-18",
+   "enrollment": "10",
+   "primary": "Upper Extremity Function",
+   "sponsor": "Taichung Veterans General Hospital",
+   "countries": [
+    "Taiwan"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT01352949",
+   "title": "Stereophotogrammetry of the Torso in Healthy Individuals and Patients With Scoliosis, Chest Wall Deformations, or Obesity",
+   "phase": "belirtilmemiş",
+   "status": "COMPLETED",
+   "firstPost": "2011-05-12",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-30",
+   "enrollment": "199",
+   "primary": "Output variables provided by the Matlab stereophotogrammetry analysis program",
+   "sponsor": "National Institutes of Health Clinical Center (CC)",
+   "countries": [
+    "United States"
+   ],
+   "type": "OBSERVATIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT00242723",
+   "title": "Evaluation of Cell Changes in Blood and Tissue in Cancers of the Lung, Esophagus and Lung Lining",
+   "phase": "belirtilmemiş",
+   "status": "RECRUITING",
+   "firstPost": "2005-10-20",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-30",
+   "enrollment": "1559",
+   "primary": "Permit long-term follow-up of study participants for research to ascertain if gene expression and DNA methylation profiles coincide with response to therapy",
+   "sponsor": "National Cancer Institute (NCI)",
+   "countries": [
+    "United States"
+   ],
+   "type": "OBSERVATIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT07935018",
+   "title": "Robot-Assisted Versus Free-Hand CT-Guided Flexible Guidewire Localization of Pulmonary Nodules",
+   "phase": "NA",
+   "status": "RECRUITING",
+   "firstPost": "2026-11-13",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-23",
+   "enrollment": "60",
+   "primary": "Total Dose-Length Product",
+   "sponsor": "Peking University Third Hospital",
+   "countries": [
+    "China"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT02423070",
+   "title": "Genome Transplant Dynamics",
+   "phase": "belirtilmemiş",
+   "status": "RECRUITING",
+   "firstPost": "2015-04-22",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-30",
+   "enrollment": "991",
+   "primary": "To validate the predictive accuracy and ROC characteristics of circulating cell- free donor derived DNA (cfDNA) in multicenter, prospective cohort study of heart and lung transplant patients, recruited through a consortium of 5 transplant center...",
+   "sponsor": "National Heart, Lung, and Blood Institute (NHLBI)",
+   "countries": [
+    "United States"
+   ],
+   "type": "OBSERVATIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT02515760",
+   "title": "Tumor-specific T Cells in Lung Cancer",
+   "phase": "NA",
+   "status": "ACTIVE_NOT_RECRUITING",
+   "firstPost": "2015-08-05",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-25",
+   "enrollment": "120",
+   "primary": "Frequencies of tumor-specific T cells",
+   "sponsor": "University Hospital Heidelberg",
+   "countries": [
+    "Germany"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT07868484",
+   "title": "Comparison of the Effectiveness of Midpoint Transverse Process to Pleura (MTP) Block and Erector Spinae Plane (ESP) Block in Video-Assisted Thoracoscopic Surgery (VATS) at RS Ngoerah",
+   "phase": "NA",
+   "status": "RECRUITING",
+   "firstPost": "2026-10-09",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-27",
+   "enrollment": "51",
+   "primary": "Total fentanyl consumption via patient-controlled analgesia (PCA) in the first 24 hours after surgery",
+   "sponsor": "Udayana University",
+   "countries": [
+    "Indonesia"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT07913932",
+   "title": "The Effect of Preoperative Oral Care Procedures on Postoperative Thirst Discomfort",
+   "phase": "NA",
+   "status": "COMPLETED",
+   "firstPost": "2026-11-03",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-25",
+   "enrollment": "74",
+   "primary": "Perioperative Thirst Discomfort",
+   "sponsor": "Trakya University",
+   "countries": [
+    "Turkey (Türkiye)"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT04734821",
+   "title": "Fluorescence Image Guided Foregut Surgery",
+   "phase": "NA",
+   "status": "COMPLETED",
+   "firstPost": "2021-02-02",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-18",
+   "enrollment": "15",
+   "primary": "Evaluation of the usefulness of ICG fluorescence to guide lymphadenectomy in oncological esogastric resections",
+   "sponsor": "IHU Strasbourg",
+   "countries": [
+    "France"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT07028593",
+   "title": "Effects of Ciprofol on Myocardial Injury After Non-cardiac Surgery in Video-Assisted Thoracoscopic Surgery",
+   "phase": "PHASE4",
+   "status": "RECRUITING",
+   "firstPost": "2025-06-19",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-12-01",
+   "enrollment": "1058",
+   "primary": "the incidence of myocardial Injury after non-cardiac surgery",
+   "sponsor": "Tongji Hospital",
+   "countries": [
+    "China"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT06067438",
+   "title": "Amiodarone for the Prevention of Atrial Fibrillation After Minimally Invasive Esophagectomy in Patients With Esophageal Cancer",
+   "phase": "PHASE2",
+   "status": "RECRUITING",
+   "firstPost": "2023-10-04",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-27",
+   "enrollment": "90",
+   "primary": "Development of atrial fibrillation (AF), or completion of seven-day course of amiodarone",
+   "sponsor": "OHSU Knight Cancer Institute",
+   "countries": [
+    "United States"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT04655248",
+   "title": "ACURATE neo2™ Post Market Clinical Follow up Study",
+   "phase": "belirtilmemiş",
+   "status": "TERMINATED",
+   "firstPost": "2020-12-07",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-24",
+   "enrollment": "250",
+   "primary": "Primary Safety Endpoint:",
+   "sponsor": "Boston Scientific Corporation",
+   "countries": [
+    "Denmark",
+    "Germany",
+    "Italy"
+   ],
+   "type": "OBSERVATIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT03017716",
+   "title": "Inflammatory Back Pain and Gluten Free Diet",
+   "phase": "NA",
+   "status": "NOT_YET_RECRUITING",
+   "firstPost": "2017-01-11",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-25",
+   "enrollment": "50",
+   "primary": "Musculoskeletal (back pain) evaluation at baseline and after GFD",
+   "sponsor": "University of Palermo",
+   "countries": [
+    "Italy"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT05415384",
+   "title": "Randomized Control Trial, Cryoablation as an Adjunct to Surgical Stabilization of Rib Fractures",
+   "phase": "NA",
+   "status": "RECRUITING",
+   "firstPost": "2022-06-13",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-20",
+   "enrollment": "80",
+   "primary": "Morphine Milligram Equivalents Use following Intervention",
+   "sponsor": "Wake Forest University Health Sciences",
+   "countries": [
+    "United States"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT05866458",
+   "title": "Radiation OmisSion in PAtients With CLinically Node Negative Breast Cancer Undergoing Lumpectomy",
+   "phase": "belirtilmemiş",
+   "status": "RECRUITING",
+   "firstPost": "2023-05-19",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-25",
+   "enrollment": "352",
+   "primary": "Ipsilateral breast tumour recurrence (IBTR)",
+   "sponsor": "Ontario Clinical Oncology Group (OCOG)",
+   "countries": [
+    "Australia",
+    "Canada"
+   ],
+   "type": "OBSERVATIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT04956354",
+   "title": "The Use of Wireless Sensors in Neonatal Intensive Care",
+   "phase": "belirtilmemiş",
+   "status": "COMPLETED",
+   "firstPost": "2021-07-09",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-30",
+   "enrollment": "51",
+   "primary": "Accuracy of wireless wearable heart rate data",
+   "sponsor": "McGill University Health Centre/Research Institute of the McGill University Health Centre",
+   "countries": [
+    "Canada"
+   ],
+   "type": "OBSERVATIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT04198766",
+   "title": "Study of INBRX-106 and INBRX-106 in Combination With Pembrolizumab (Keytruda®) in Subjects With Locally Advanced or Metastatic Solid Tumors (Hexavalent OX40 Agonist)",
+   "phase": "PHASE1, PHASE2",
+   "status": "RECRUITING",
+   "firstPost": "2019-12-13",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-12-02",
+   "enrollment": "340",
+   "primary": "Frequency of adverse events of INBRX-106 as single agent and in combination with pembrolizumab",
+   "sponsor": "Inhibrx Biosciences, Inc",
+   "countries": [
+    "United States",
+    "Singapore",
+    "South Korea"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT03031210",
+   "title": "Twice Daily Treatment With Amoxicillin for Non-severe Community Acquired Pneumonia.",
+   "phase": "PHASE2, PHASE3",
+   "status": "RECRUITING",
+   "firstPost": "2017-01-25",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-18",
+   "enrollment": "1370",
+   "primary": "Clinical failure within 10 days of enrolment",
+   "sponsor": "St. Justine's Hospital",
+   "countries": [
+    "Canada"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT02883062",
+   "title": "Carboplatin and Paclitaxel With or Without Atezolizumab Before Surgery in Treating Patients With Newly Diagnosed, Stage II-III Triple-Negative Breast Cancer",
+   "phase": "PHASE2",
+   "status": "ACTIVE_NOT_RECRUITING",
+   "firstPost": "2016-08-30",
+   "resultsPost": "2024-06-18",
+   "lastUpdatePost": "2026-11-18",
+   "enrollment": "67",
+   "primary": "Change in Tumor Infiltrating Lymphocyte (TIL) Percentage",
+   "sponsor": "National Cancer Institute (NCI)",
+   "countries": [
+    "United States"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT06608823",
+   "title": "ARTIST: Aortic Regurgitation Trial Investigating Surgery Versus Trilogy™",
+   "phase": "NA",
+   "status": "RECRUITING",
+   "firstPost": "2024-09-23",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-23",
+   "enrollment": "1016",
+   "primary": "All-Cause Mortality",
+   "sponsor": "JenaValve Technology, Inc.",
+   "countries": [
+    "United States"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT07390240",
+   "title": "The Effect of Monoallelic Variants in the ALPL Gene on the Natural Course of Hypophosphatasia in Russia",
+   "phase": "belirtilmemiş",
+   "status": "RECRUITING",
+   "firstPost": "2026-02-05",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-23",
+   "enrollment": "70",
+   "primary": "(1) Mean age (in full years) at the HPP diagnosis;",
+   "sponsor": "AstraZeneca",
+   "countries": [
+    "Russia"
+   ],
+   "type": "OBSERVATIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT07520110",
+   "title": "Metformin to Attenuate Progressive Respiratory Decline in Idiopathic Pulmonary Fibrosis",
+   "phase": "PHASE3",
+   "status": "RECRUITING",
+   "firstPost": "2026-04-09",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-24",
+   "enrollment": "800",
+   "primary": "Time to death, non-elective hospitalization, or lung transplantation",
+   "sponsor": "University of Massachusetts, Worcester",
+   "countries": [
+    "United States"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT00009243",
+   "title": "Natural History of Stroke: Cause and Development",
+   "phase": "belirtilmemiş",
+   "status": "RECRUITING",
+   "firstPost": "2001-01-25",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-30",
+   "enrollment": "4000",
+   "primary": "Prevalence and type of abnormalities seen on neuroimaging as a function of time from acute insult",
+   "sponsor": "National Institute of Neurological Disorders and Stroke (NINDS)",
+   "countries": [
+    "United States"
+   ],
+   "type": "OBSERVATIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT04390529",
+   "title": "Immediate Breast Reconstruction Following Mastectomy (IRMA)",
+   "phase": "belirtilmemiş",
+   "status": "ACTIVE_NOT_RECRUITING",
+   "firstPost": "2020-05-15",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-18",
+   "enrollment": "515",
+   "primary": "Rate of nipple-areola complex (NAC) or skin flap necrosis requiring specific treatment/surgery",
+   "sponsor": "Thurgau Breast Center",
+   "countries": [
+    "Switzerland"
+   ],
+   "type": "OBSERVATIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT06312137",
+   "title": "A Study to Assess Efficacy and Safety of Pembrolizumab With or Without Sacituzumab Tirumotecan (MK- 2870) in Adult Participants With Resectable Non Small Cell Lung Cancer (NSCLC) Not Achieving Pathological Complete Response (pCR) (MK-2870-019)",
+   "phase": "PHASE3",
+   "status": "RECRUITING",
+   "firstPost": "2024-03-15",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-27",
+   "enrollment": "780",
+   "primary": "Disease-free survival (DFS) as assessed by Blinded Independent Central Review (BICR)",
+   "sponsor": "Merck Sharp & Dohme LLC",
+   "countries": [
+    "United States",
+    "Argentina",
+    "Australia"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT06544187",
+   "title": "Can Imaging be an Alternative to Exercise Testing as a Predictor of Surgical Fitness?",
+   "phase": "belirtilmemiş",
+   "status": "ACTIVE_NOT_RECRUITING",
+   "firstPost": "2024-08-09",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-12-01",
+   "enrollment": "23",
+   "primary": "Correlations between levels",
+   "sponsor": "University Hospitals of North Midlands NHS Trust",
+   "countries": [
+    "United Kingdom"
+   ],
+   "type": "OBSERVATIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT03170349",
+   "title": "The CLASP Study Edwards PASCAL TrAnScatheter Mitral Valve RePair System Study",
+   "phase": "NA",
+   "status": "COMPLETED",
+   "firstPost": "2017-05-31",
+   "resultsPost": "2021-12-01",
+   "lastUpdatePost": "2026-11-19",
+   "enrollment": "124",
+   "primary": "Number of Participants With Major Adverse Events (MAE)",
+   "sponsor": "Edwards Lifesciences",
+   "countries": [
+    "United States",
+    "Australia",
+    "Canada"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT06615102",
+   "title": "Reducing Cardiac-surgery Associated Acute Kidney Injury Occurence by Administering Angiotensin II",
+   "phase": "PHASE3",
+   "status": "RECRUITING",
+   "firstPost": "2024-09-26",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-25",
+   "enrollment": "1022",
+   "primary": "Rate of AKI KDIGO stage 2 or 3 or death within 72 hours after end of cardiac surgery.",
+   "sponsor": "Universität Münster",
+   "countries": [
+    "Germany"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT07338656",
+   "title": "Surgery for Unstable Chest Wall Injuries - How Many Fractures Should be Fixed?",
+   "phase": "NA",
+   "status": "RECRUITING",
+   "firstPost": "2026-01-14",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-27",
+   "enrollment": "100",
+   "primary": "Radiological healing",
+   "sponsor": "Sahlgrenska University Hospital",
+   "countries": [
+    "Sweden"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT03486873",
+   "title": "Long-term Safety and Efficacy Extension Study for Participants With Advanced Tumors Who Are Currently on Treatment or in Follow-up in a Pembrolizumab (MK-3475) Study (MK-3475-587/KEYNOTE-587)",
+   "phase": "PHASE3",
+   "status": "RECRUITING",
+   "firstPost": "2018-04-03",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-30",
+   "enrollment": "3500",
+   "primary": "Overall Survival (OS)",
+   "sponsor": "Merck Sharp & Dohme LLC",
+   "countries": [
+    "United States",
+    "Argentina",
+    "Australia"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT06475781",
+   "title": "Study to Evaluate Safety and Efficacy of Mirivadelgat in PH-ILD (Windward)",
+   "phase": "PHASE2",
+   "status": "RECRUITING",
+   "firstPost": "2024-06-26",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-20",
+   "enrollment": "126",
+   "primary": "Pulmonary Vascular Resistance (PVR)",
+   "sponsor": "Foresee Pharmaceuticals Co., Ltd.",
+   "countries": [
+    "Bosnia and Herzegovina",
+    "Georgia",
+    "Taiwan"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT03066050",
+   "title": "Long Term Follow Up for CTSN Mitral Valve Repair Studies",
+   "phase": "belirtilmemiş",
+   "status": "ACTIVE_NOT_RECRUITING",
+   "firstPost": "2017-02-28",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-20",
+   "enrollment": "368",
+   "primary": "Survival",
+   "sponsor": "Icahn School of Medicine at Mount Sinai",
+   "countries": [
+    "United States",
+    "Canada"
+   ],
+   "type": "OBSERVATIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT06493591",
+   "title": "Atrial Fibrillation Ablation and Autonomic Modulation Via Thoracoscopic Surgery, 10 Year Follow up.",
+   "phase": "belirtilmemiş",
+   "status": "RECRUITING",
+   "firstPost": "2024-07-10",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-27",
+   "enrollment": "200",
+   "primary": "Freedom of AF",
+   "sponsor": "Amsterdam UMC",
+   "countries": [
+    "Netherlands"
+   ],
+   "type": "OBSERVATIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT07934290",
+   "title": "Hybrid Parasternal Intercostal Plane Block Versus No Block for Postoperative Analgesia After Cardiac Surgery Via Median Sternotomy",
+   "phase": "NA",
+   "status": "RECRUITING",
+   "firstPost": "2026-11-12",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-12-02",
+   "enrollment": "172",
+   "primary": "Pain score on coughing at 12 hours after surgery",
+   "sponsor": "Seo-hee Lee",
+   "countries": [
+    "South Korea"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT02400658",
+   "title": "Efficacy of IORT With CT-Guided HDR Brachytherapy for Treatment of Breast Cancer",
+   "phase": "NA",
+   "status": "ACTIVE_NOT_RECRUITING",
+   "firstPost": "2015-03-27",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-24",
+   "enrollment": "358",
+   "primary": "Rate of Local Breast Tumor Recurrence",
+   "sponsor": "Shayna Showalter, MD",
+   "countries": [
+    "United States"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT04886375",
+   "title": "Comparison of USG- Guided Modified Pectoral Nerve Block and Erector Spinae Plane Block on Postoperative Analgesia in Video Assisted Thoracoscopic Surgery",
+   "phase": "NA",
+   "status": "COMPLETED",
+   "firstPost": "2021-05-14",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-27",
+   "enrollment": "55",
+   "primary": "Postoperative 24-hours total morphine consumption",
+   "sponsor": "Bakirkoy Dr. Sadi Konuk Research and Training Hospital",
+   "countries": [
+    "Turkey (Türkiye)"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT02860364",
+   "title": "Comparing Hypothermic Temperatures During Hemiarch Surgery",
+   "phase": "NA",
+   "status": "RECRUITING",
+   "firstPost": "2016-08-09",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-18",
+   "enrollment": "328",
+   "primary": "Hierarchical Composite of Mortality, Stroke, Transient Ischemic Attack, Acute Kidney Injury, and Perioperative Bleeding",
+   "sponsor": "Ottawa Heart Institute Research Corporation",
+   "countries": [
+    "United States",
+    "Canada"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT07729488",
+   "title": "ESPB Versus SPSIPB for Quality of Recovery After Video-Assisted Thoracoscopic Surgery",
+   "phase": "NA",
+   "status": "RECRUITING",
+   "firstPost": "2026-07-27",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-12-01",
+   "enrollment": "128",
+   "primary": "Quality of Recovery-15 (QoR-15) Score",
+   "sponsor": "Saglik Bilimleri Universitesi Gazi Yasargil Training and Research Hospital",
+   "countries": [
+    "Turkey (Türkiye)"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT04685200",
+   "title": "Unraveling the Mechanisms Underlying Primary Sclerosing Cholangitis Through a Multidisciplinary, Integrative Research Approach",
+   "phase": "belirtilmemiş",
+   "status": "RECRUITING",
+   "firstPost": "2020-12-28",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-24",
+   "enrollment": "143",
+   "primary": "The ultimate goal of this study is to generate understanding of how factors driving pathogenesis in PSC interact by capturing and integrating collated datasets from across relevant biologic systems and interpreting those in the context of phenot...",
+   "sponsor": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK)",
+   "countries": [
+    "United States"
+   ],
+   "type": "OBSERVATIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT06873347",
+   "title": "Electrosurgical Intervention Analysis: Comparing Procedure Patterns",
+   "phase": "belirtilmemiş",
+   "status": "ACTIVE_NOT_RECRUITING",
+   "firstPost": "2025-03-12",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-11-23",
+   "enrollment": "160",
+   "primary": "Identification of Unique Electrosurgical Data Patterns (\"Digital Fingerprints\") for Surgical Procedures",
+   "sponsor": "University Hospital Tuebingen",
+   "countries": [
+    "Germany"
+   ],
+   "type": "OBSERVATIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT07203586",
+   "title": "Minimal Invasive Scoliosis or Open Surgery",
+   "phase": "NA",
+   "status": "RECRUITING",
+   "firstPost": "2025-10-02",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-12-01",
+   "enrollment": "180",
+   "primary": "The primary outcome measure is the assessment of a composite group of variables by the statistical method of \"win odds\". The variables are listed in hierarchic order in the \"description\" below.",
+   "sponsor": "Uppsala University",
+   "countries": [
+    "Sweden"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT06802627",
+   "title": "Prehabilitation for Lung Cancer Patients Undergoing Lung Resection",
+   "phase": "NA",
+   "status": "ENROLLING_BY_INVITATION",
+   "firstPost": "2025-01-31",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-12-02",
+   "enrollment": "200",
+   "primary": "Occurrence of postoperative pulmonary complications from surgery to 30 days after discharge",
+   "sponsor": "Universidade do Porto",
+   "countries": [
+    "Portugal"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT07929441",
+   "title": "Retro-SCTL Space Block vs Rhomboid Intercostal Block for Analgesia After Modified Radical Mastectomy",
+   "phase": "NA",
+   "status": "RECRUITING",
+   "firstPost": "2026-11-10",
+   "resultsPost": "",
+   "lastUpdatePost": "2026-12-01",
+   "enrollment": "88",
+   "primary": "Cumulative 24-hour intravenous morphine consumption",
+   "sponsor": "Mansoura University",
+   "countries": [
+    "Egypt"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  },
+  {
+   "nct": "NCT05150210",
+   "title": "SP Thoracic IDE Study",
+   "phase": "NA",
+   "status": "ACTIVE_NOT_RECRUITING",
+   "firstPost": "2021-12-09",
+   "resultsPost": "2025-12-23",
+   "lastUpdatePost": "2026-11-19",
+   "enrollment": "32",
+   "primary": "Rate of Conversion",
+   "sponsor": "Intuitive Surgical",
+   "countries": [
+    "United States"
+   ],
+   "type": "INTERVENTIONAL",
+   "trigger": "updated"
+  }
+ ]
+}

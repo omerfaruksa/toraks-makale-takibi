@@ -3,7 +3,7 @@ import { composeSearchText } from './search'
 import type { Design, Issue, Tax } from './types'
 
 /** Akıştaki kayıt türleri: ilgi ekseni ve iki kayıt türü (araştırma, erişilemedi). */
-export type Kind = 'dogrudan' | 'dolayli' | 'arastirma' | 'kardiyak' | 'erisilemedi' | 'konu_disi'
+export type Kind = 'dogrudan' | 'dolayli' | 'arastirma' | 'kardiyak' | 'erisilemedi' | 'konu_disi' | 'siniflandirilmadi'
 
 export const KIND_LABEL: Record<Kind, string> = {
   dogrudan: 'Doğrudan',
@@ -12,16 +12,17 @@ export const KIND_LABEL: Record<Kind, string> = {
   kardiyak: 'Kardiyak',
   erisilemedi: 'Erişilemedi',
   konu_disi: 'Konu dışı',
+  siniflandirilmadi: 'Sınıflandırılmadı',
 }
 
 export const KIND_ORDER: Kind[] = ['dogrudan', 'dolayli', 'arastirma', 'kardiyak', 'erisilemedi',
-  'konu_disi']
+  'konu_disi', 'siniflandirilmadi']
 
 /** Sıralama için tür dereceleri bir kez hesaplanır; karşılaştırmada indexOf çağrılmaz. */
 const KIND_RANK = new Map<Kind, number>(KIND_ORDER.map((kind, index) => [kind, index]))
 
 /** Varsayılan akış: kardiyak ve konu dışı arşivde kalır, gürültü sayfayı boğmaz. */
-export const FLOW_KINDS: Kind[] = ['dogrudan', 'dolayli', 'arastirma', 'erisilemedi']
+export const FLOW_KINDS: Kind[] = ['dogrudan', 'dolayli', 'arastirma', 'erisilemedi', 'siniflandirilmadi']
 
 export interface Row {
   key: string
@@ -97,6 +98,47 @@ function facets(item: Tax): Pick<Entry, 'areas' | 'approaches' | 'themes' | 'pub
 /** Sayı dosyasını tek, tarih sıralı akışa indirger; bölüm bilgisi tür etiketine dönüşür. */
 export function buildEntries(issue: Issue): Entry[] {
   const out: Entry[] = []
+
+  for (const item of issue.unclassified || []) {
+    const base: Omit<Entry, 'search'> = {
+      id: `r-${item.pmid || item.doi || item.url}`,
+      kind: 'siniflandirilmadi',
+      date: item.date,
+      title: item.title,
+      journal: item.journal,
+      url: item.url,
+      areas: [],
+      approaches: [],
+      themes: [],
+      rows: pack([row('source', 'Kaynak', item.source || 'PubMed')]),
+      note: 'Yapay zekâ değerlendirmesi yapılmadı; göğüs cerrahisiyle ilgisi doğrulanmadı.',
+    }
+    out.push({ ...base, search: searchOf(base) })
+  }
+
+  for (const item of issue.reviewedTitles || []) {
+    const kinds: Record<string, Kind> = {
+      dogrudan: 'dogrudan', dolayli: 'dolayli', kardiyak: 'kardiyak',
+      konu_disi: 'konu_disi', video_olgu: 'dogrudan',
+    }
+    const kind = kinds[item.interest || '']
+    if (!kind) continue
+    const base: Omit<Entry, 'search'> = {
+      id: `h-${item.pmid || item.doi || item.url}`,
+      kind,
+      date: item.date,
+      title: item.titleTr || item.title,
+      titleOrig: item.titleTr && item.titleTr !== item.title ? item.title : undefined,
+      journal: item.journal,
+      url: item.url,
+      areas: [],
+      approaches: [],
+      themes: [],
+      rows: pack([row('source', 'Kaynak', item.source || 'PubMed')]),
+      note: item.note,
+    }
+    out.push({ ...base, search: searchOf(base) })
+  }
 
   for (const study of issue.direct) {
     const base: Omit<Entry, 'search'> = {

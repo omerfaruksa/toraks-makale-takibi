@@ -107,6 +107,7 @@ export interface TitleOnly extends Tax {
   institutions?: string[]
   turkey?: boolean
   note?: string
+  source?: string
 }
 
 export interface ExternalItem extends Tax {
@@ -164,6 +165,7 @@ export interface Issue {
   windowStart: string
   windowEnd: string
   scanStart?: string
+  trialsScannedOn?: string
   periodLabel: string
   generatedAt?: string
   stats: IssueStats
@@ -176,6 +178,9 @@ export interface Issue {
   cardiac: TitleOnly[]
   unavailable?: TitleOnly[]
   external?: ExternalItem[]
+  unclassified?: TitleOnly[]
+  reviewedTitles?: TitleOnly[]
+  aiStatus?: 'unavailable' | 'partial' | 'processed'
   coverage?: Coverage[]
   sources: {
     scanned: string[]

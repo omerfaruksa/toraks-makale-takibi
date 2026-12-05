@@ -1,5 +1,6 @@
 group,mode,journal,issn_print,issn_electronic,former_issn,pubmed,yearly_est,note
 A,full,Annals of Thoracic Surgery,0003-4975,1552-6259,,yes,640,
+A,full,Annals of Thoracic Surgery Short Reports,,2772-9931,,yes,,Kısa araştırma ve olgu raporları
 A,full,European Journal of Cardio-thoracic Surgery,1010-7940,1873-734X,,yes,320,
 A,full,Journal of Thoracic and Cardiovascular Surgery,0022-5223,1097-685X,,yes,400,
 A,full,JTCVS Open,,2666-2736,,yes,490,
@@ -24,6 +25,8 @@ B,topic_filter,Chest,0012-3692,1931-3543,,yes,680,
 B,topic_filter,Thorax,0040-6376,1468-3296,,yes,290,
 B,topic_filter,Lung Cancer,0169-5002,1872-8332,,yes,350,
 B,topic_filter,Clinical Lung Cancer,1525-7304,1938-0690,,yes,150,
+B,topic_filter,JTO Clinical and Research Reports,,2666-3643,,yes,,Torasik onkoloji
+B,topic_filter,Translational Lung Cancer Research,2218-6751,2226-4477,,yes,,Torasik onkoloji
 B,topic_filter,Lung,0341-2040,1432-1750,,yes,110,
 B,topic_filter,Annals of the American Thoracic Society,2329-6933,2325-6621,,yes,390,
 B,topic_filter,European Respiratory Journal,0903-1936,1399-3003,,yes,390,
@@ -55,5 +58,5 @@ F,non_pubmed,Operative Techniques in Thoracic and Cardiovascular Surgery,1522-29
 F,non_pubmed,Video-Assisted Thoracic Surgery,,2519-0792,,partial,,PubMed'de 4 kayıt (son 2023); video; dergi sitesi
 F,non_pubmed,Shanghai Chest,,2521-3768,,partial,,PubMed'de 8 kayıt (son 2023); dergi sitesi
 F,non_pubmed,Respiratory Case Reports,,2147-2475,,no,,olgu sunumu; PubMed'de yok
-F,non_pubmed,Open Journal of Thoracic Surgery,,,,no,,NLM'de kayıt yok; dergi sitesi
+F,non_pubmed,Open Journal of Thoracic Surgery,2164-3059,2164-3067,,no,,NLM'de kayıt yok; dergi sitesi
 E,non_pubmed,Cerrahpaşa Medical Journal,,2687-1904,1300-5227,no,,Genel tıp; yalnızca torasik içerik ve cerrahi yönetim; TR Dizin/dergi sitesi; İngilizce; 2019'da ad değişti (Cerrahpaşa Tıp Dergisi)

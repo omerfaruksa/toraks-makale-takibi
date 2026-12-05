@@ -54,11 +54,14 @@ def verify(rows: list[dict], records: dict[str, dict]) -> list[dict]:
             untranslated += 1
         missing = rules.numbers_missing(row["card"], rec.get("abstract") or "")
         row["numberMismatches"] = missing
-        row["mismatches"] = []
+        row["mismatches"] = list(dict.fromkeys(row.get("mismatches") or []))
         checked += 1
         if missing:
             flagged += 1
-            row.setdefault("mismatches", []).extend(f"özette yok: {m}" for m in missing)
+            for mismatch in missing:
+                message = f"özette yok: {mismatch}"
+                if message not in row["mismatches"]:
+                    row["mismatches"].append(message)
     print(f"  sayı denetimi: {checked} kart, {flagged} uyarı")
     if untranslated:
         print(f"  çeviri denetimi: {untranslated} kart başlığı çevrilmemiş")

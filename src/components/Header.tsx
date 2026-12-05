@@ -82,13 +82,14 @@ export default function Header({
   return (
     <header className={`site-header ${compact ? 'is-compact' : ''}`}>
       <div className="shell header-inner">
-        <a className="wordmark" href="/">
+        <a className="wordmark" href={import.meta.env.BASE_URL} aria-label="Göğüs Cerrahisi Literatürü">
           <svg className="wordmark-mark" viewBox="0 0 32 32" aria-hidden="true">
             <rect x="6.5" y="4.5" width="19" height="23" rx="2.6" fill="none" stroke="currentColor" strokeWidth="1.8" />
             <path d="M10.6 10.4h10.8M10.6 15h10.8M10.6 19.6h6.4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
           </svg>
           <span className="wordmark-text">
-            <span className="wordmark-title">Göğüs Cerrahisi Literatürü</span>
+            <span className="wordmark-title" aria-hidden="true">Göğüs Cerrahisi Literatürü</span>
+            <span className="wordmark-short-title" aria-hidden="true">Toraks Literatürü</span>
           </span>
         </a>
 
@@ -116,7 +117,7 @@ export default function Header({
                 <optgroup key={m.key} label={m.label}>
                   {m.items.map((i) => (
                     <option key={i.date} value={i.date}>
-                      {`${lastSeen && i.date > lastSeen ? '• ' : ''}${formatDate(i.date)} · ${i.direct + i.indirect}`}
+                      {`${lastSeen && i.date > lastSeen ? '• ' : ''}${formatDate(i.date)} · ${i.direct + i.indirect + (i.unclassified || 0)}`}
                     </option>
                   ))}
                 </optgroup>

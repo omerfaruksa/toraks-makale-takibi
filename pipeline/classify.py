@@ -33,7 +33,11 @@ MEMO = "cls_memo.json"
 
 def _triage(items: list[dict], out_name: str, model: str, label: str) -> dict[str, dict]:
     rows = llm.run_worker_reliable("triage", items, out_name, model, label)
-    return {r["id"]: r for r in rows if not r.get("error")}
+    # İşçi, aynı çıktı dosyasındaki önceki satırları da döndürür (yeniden başlatma
+    # kolaylığı). Bu satırlar bugünün kayıt kümesinde bulunmayabilir; ikinci geçişte
+    # sözlük araması KeyError veriyordu. Sonuçlar istenen kimliklerle sınırlanır.
+    wanted = {item["id"] for item in items}
+    return {r["id"]: r for r in rows if not r.get("error") and r.get("id") in wanted}
 
 
 def _candidates(records: list[dict], first: dict[str, dict],
@@ -82,6 +86,8 @@ def run(records: list[dict]) -> dict:
 
     by_pmid = {r["pmid"]: r for r in records}
     for pmid, hit in second.items():
+        if pmid not in by_pmid:
+            continue
         interest = hit.get("interest") or "konu_disi"
         cardiac = bool(hit.get("cardiac"))
         # A grubu: ikinci geçişe gelen (cerrahi anahtar sözcüklü) kayıt konu dışı kalmaz.
