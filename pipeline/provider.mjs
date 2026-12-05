@@ -5,6 +5,7 @@
  * Seçim (LLM_PROVIDER):
  *   openai  OpenAI           → OPENAI_API_KEY
  *   gemini  Google Gemini    → GEMINI_API_KEY (OpenAI uyumlu uç nokta)
+ *   anthropic Claude API → ANTHROPIC_API_KEY
  *   custom  OpenAI uyumlu herhangi bir sunucu → LLM_BASE_URL + LLM_API_KEY (Azure, OpenRouter, Ollama, vLLM)
  * LLM_PROVIDER boşsa tanımlı sağlayıcı anahtarından OpenAI veya Gemini seçilir.
  *
@@ -19,6 +20,7 @@
 const ENDPOINTS = {
   openai: { base: 'https://api.openai.com/v1', key: 'OPENAI_API_KEY' },
   gemini: { base: 'https://generativelanguage.googleapis.com/v1beta/openai', key: 'GEMINI_API_KEY' },
+  anthropic: { base: 'https://api.anthropic.com/v1', key: 'ANTHROPIC_API_KEY' },
   custom: { base: '', key: 'LLM_API_KEY' },
 }
 
@@ -27,7 +29,7 @@ function pickProvider() {
   if (explicit) return explicit
   if (process.env.OPENAI_API_KEY) return 'openai'
   if (process.env.GEMINI_API_KEY) return 'gemini'
-  throw new Error('LLM sağlayıcı bulunamadı: LLM_PROVIDER ile openai, gemini veya custom seçin ve anahtarı tanımlayın.')
+  throw new Error('LLM sağlayıcı bulunamadı: LLM_PROVIDER ile openai, gemini, anthropic veya custom seçin ve anahtarı tanımlayın.')
 }
 
 export const PROVIDER = pickProvider()
@@ -56,7 +58,7 @@ class HttpClient {
     if (!ep) throw new LlmError(`Bilinmeyen LLM_PROVIDER: ${PROVIDER}`, { fatal: true })
     this.#timeoutMs = timeoutMs
     this.#maxRetries = maxRetries
-    this.#base = (process.env.LLM_BASE_URL || ep.base).replace(/\/+$/, '')
+    this.#base = (PROVIDER === 'anthropic' ? ep.base : process.env.LLM_BASE_URL || ep.base).replace(/\/+$/, '')
     this.#key = process.env.LLM_API_KEY || process.env[ep.key] || ''
     if (!this.#base) throw new LlmError('custom sağlayıcı için LLM_BASE_URL gerekli.', { fatal: true })
     if (!this.#key && PROVIDER !== 'custom') {
@@ -66,6 +68,18 @@ class HttpClient {
 
   /** İstek gövdesini seçili sağlayıcının API biçimine uyarlar. */
   #adapt(request) {
+    if (PROVIDER === 'anthropic') {
+      const schema = request.response_format?.json_schema?.schema
+      if (!schema) throw new LlmError('Claude için JSON şeması gerekli.', { fatal: true })
+      const system = request.messages.filter((message) => message.role === 'system')
+      return {
+        model: request.model,
+        max_tokens: request.max_completion_tokens,
+        system: system.map((message) => message.content).join('\n'),
+        messages: request.messages.filter((message) => message.role !== 'system'),
+        output_config: { format: { type: 'json_schema', schema } },
+      }
+    }
     const body = { ...request }
     if (body.reasoning) {
       if (process.env.LLM_REASONING !== 'off' && body.reasoning.effort) {
@@ -97,14 +111,30 @@ class HttpClient {
       // Eşzamanlılık sınırı aşıldığında kısa beklemeler işe yaramaz: istekler yeniden yığılır.
       if (attempt) await sleep(Math.min(30000, 1000 * 2 ** attempt) + (crowd ? 3000 : 0) + Math.random() * 500)
       try {
-        const res = await fetch(`${this.#base}/chat/completions`, {
+        const anthropic = PROVIDER === 'anthropic'
+        const res = await fetch(`${this.#base}/${anthropic ? 'messages' : 'chat/completions'}`, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', ...(this.#key ? { Authorization: `Bearer ${this.#key}` } : {}) },
+          headers: {
+            'Content-Type': 'application/json',
+            ...(anthropic
+              ? { 'x-api-key': this.#key, 'anthropic-version': '2026-10-21' }
+              : this.#key ? { Authorization: `Bearer ${this.#key}` } : {}),
+          },
           body,
           signal: AbortSignal.timeout(this.#timeoutMs),
         })
         const text = await res.text()
-        if (res.ok) return JSON.parse(text)
+        if (res.ok) {
+          const response = JSON.parse(text)
+          if (!anthropic) return response
+          if (response.stop_reason !== 'end_turn') {
+            throw new LlmError(`Claude yanıtı tamamlanmadı: ${response.stop_reason || 'bilinmiyor'}`)
+          }
+          const content = (response.content || []).filter((block) => block.type === 'text')
+            .map((block) => block.text || '').join('')
+          if (!content) throw new LlmError('Claude boş yanıt döndürdü.')
+          return { choices: [{ message: { content } }] }
+        }
         const detail = text.slice(0, 300).replace(/\s+/g, ' ')
         crowd = /concurrent|too many requests in flight|rate.?limit/i.test(text)
         // Kota ve yetki hataları her istekte tekrarlanır; hattı durdurmak için fatal işaretlenir.

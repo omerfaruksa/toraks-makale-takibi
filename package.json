@@ -9,8 +9,9 @@
     "preview": "vite preview --host 0.0.0.0 --port 3000",
     "typecheck": "tsc -b --noEmit",
     "test:search": "node --experimental-strip-types tests/search.test.mts",
+    "test:provider": "node --test tests/provider.test.mjs",
     "test:pipeline": "python3 -m unittest discover -s pipeline/tests",
-    "check": "pnpm typecheck && pnpm test:search && pnpm test:pipeline && pnpm build",
+    "check": "pnpm typecheck && pnpm test:search && pnpm test:provider && pnpm test:pipeline && pnpm build",
     "pipeline:daily": "bash pipeline/run_daily.sh"
   },
   "dependencies": {

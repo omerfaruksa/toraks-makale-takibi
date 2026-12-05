@@ -90,6 +90,22 @@ class DailyAutomationTests(unittest.TestCase):
         self.assertIn("Sınıflandırılmamış kayıt: **1**", rendered)
         self.assertNotIn("Bu sayıda konu dışı kayıt yok", rendered)
 
+    def test_partial_report_keeps_unclassified_warning_and_evaluated_studies(self):
+        rendered = report.render({
+            "date": "2026-12-02", "periodLabel": "2 Aralık 2026",
+            "windowStart": "2026-11-25", "windowEnd": "2026-12-02",
+            "aiStatus": "partial", "unclassified": [{"title": "test"}],
+            "direct": [{"id": "1", "titleTr": "Türkçe başlık", "titleOrig": "Title",
+                        "journal": "Journal", "entryDate": "2026-12-01", "pmid": "1",
+                        "doi": "", "url": "https://example.test", "access": "abstract",
+                        "design": "cohort"}],
+            "stats": {"scanned": 2, "external": 0, "trials": 0, "direct": 1},
+            "trials": [], "sources": {},
+        })
+        self.assertIn("Sınıflandırılmamış kayıt: **1**", rendered)
+        self.assertIn("Türkçe başlık", rendered)
+        self.assertNotIn("Bu sayıda konu dışı kayıt yok", rendered)
+
 
 if __name__ == "__main__":
     unittest.main()
